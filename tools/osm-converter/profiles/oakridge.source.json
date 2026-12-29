@@ -1,0 +1,915 @@
+{
+  "id": "oakridge_industrial_yard",
+  "name": "橡树岭工业支线编组场",
+  "description": "欧美工业支线中小型编组场黄金样板图：包含 1 条干线正线 (M1)、2 条到发编组线 (Y1/Y2 + 渡线 XO)、1 条机车绕行环线 (R1)、1 条东牵出线 (HS1) 及 3 条装卸专用线 (P1/P2/P3)。",
+  "version": "1.0.0",
+  "signalSystem": "CN",
+  "trackwork": { "profile": "CN-1435" },
+  "trafficProfile": {
+    "mode": "branch_relaxed",
+    "clockface": "oakridge",
+    "allowPassengerThrough": true,
+    "throughTrainIntervalSec": 360
+  },
+  "industryConfig": {
+    "depots": [
+      {
+        "id": "depot_p1_coal",
+        "label": "电厂煤炭",
+        "platformEdgeId": "E_P1",
+        "cargoType": "coal",
+        "role": "raw_input",
+        "capacity": 120,
+        "initialStock": 46,
+        "passiveRatePerSec": -0.06
+      },
+      {
+        "id": "depot_p1_ore",
+        "label": "矿石原料",
+        "platformEdgeId": "E_P1",
+        "cargoType": "ore",
+        "role": "raw_input",
+        "capacity": 100,
+        "initialStock": 40,
+        "passiveRatePerSec": -0.04
+      },
+      {
+        "id": "depot_p2_goods",
+        "label": "百货成品",
+        "platformEdgeId": "E_P2",
+        "cargoType": "general",
+        "role": "product_output",
+        "capacity": 120,
+        "initialStock": 52,
+        "passiveRatePerSec": 0
+      },
+      {
+        "id": "depot_p3_container",
+        "label": "集装箱堆场",
+        "platformEdgeId": "E_P3",
+        "cargoType": "container",
+        "role": "logistics",
+        "capacity": 100,
+        "initialStock": 50,
+        "passiveRatePerSec": 0.08,
+        "requiresUpgrade": "p3_container"
+      },
+      {
+        "id": "depot_p3_fuel",
+        "label": "油品罐区",
+        "platformEdgeId": "E_P3",
+        "cargoType": "fuel",
+        "role": "logistics",
+        "capacity": 100,
+        "initialStock": 55,
+        "passiveRatePerSec": 0.06,
+        "requiresUpgrade": "p3_hazmat"
+      }
+    ],
+    "recipes": [
+      {
+        "id": "recipe_coal_to_goods",
+        "label": "燃煤驱动加工",
+        "inputs": [{ "depotId": "depot_p1_coal", "amount": 10 }],
+        "outputs": [{ "depotId": "depot_p2_goods", "amount": 14 }],
+        "cycleSec": 35
+      },
+      {
+        "id": "recipe_ore_to_goods",
+        "label": "矿石冶炼成品",
+        "inputs": [{ "depotId": "depot_p1_ore", "amount": 10 }],
+        "outputs": [{ "depotId": "depot_p2_goods", "amount": 16 }],
+        "cycleSec": 45
+      }
+    ]
+  },
+  "bounds": {
+    "minX": -275,
+    "maxX": 350,
+    "minY": -34,
+    "maxY": 78
+  },
+  "nodes": [
+    {
+      "id": "N_PORTAL_W",
+      "name": "西干线出入口",
+      "kind": "portal",
+      "pos": { "x": -260, "y": 0 },
+      "portalConfig": { "label": "西向干线", "direction": "west" }
+    },
+    {
+      "id": "SW_M_W",
+      "name": "W1",
+      "kind": "switch",
+      "pos": { "x": -180, "y": 0 },
+      "switchConfig": {
+        "facingEdgeId": "E_M_W",
+        "straightEdgeId": "E_M_MID",
+        "divergingEdgeId": "E_LEAD_W",
+        "initialState": "straight",
+        "throwDurationSec": 2.5
+      }
+    },
+    {
+      "id": "SW_M_E",
+      "name": "E1",
+      "kind": "switch",
+      "pos": { "x": 190, "y": 0 },
+      "switchConfig": {
+        "facingEdgeId": "E_M_E",
+        "straightEdgeId": "E_M_MID",
+        "divergingEdgeId": "E_LEAD_E",
+        "initialState": "straight",
+        "throwDurationSec": 2.5
+      }
+    },
+    {
+      "id": "N_PORTAL_E",
+      "name": "东干线出入口",
+      "kind": "portal",
+      "pos": { "x": 310, "y": 0 },
+      "portalConfig": { "label": "东向干线", "direction": "east" }
+    },
+    {
+      "id": "SW_Y1_W",
+      "name": "W2",
+      "kind": "switch",
+      "pos": { "x": -145, "y": 10 },
+      "switchConfig": {
+        "facingEdgeId": "E_LEAD_W",
+        "straightEdgeId": "E_Y1_W",
+        "divergingEdgeId": "E_LAD_W1",
+        "initialState": "straight",
+        "throwDurationSec": 2.5
+      }
+    },
+    {
+      "id": "SW_XO_N",
+      "name": "X1",
+      "kind": "switch",
+      "pos": { "x": -5, "y": 10 },
+      "switchConfig": {
+        "facingEdgeId": "E_Y1_W",
+        "straightEdgeId": "E_Y1_E",
+        "divergingEdgeId": "E_XO",
+        "initialState": "straight",
+        "throwDurationSec": 2.5
+      }
+    },
+    {
+      "id": "SW_Y1_E",
+      "name": "E2",
+      "kind": "switch",
+      "pos": { "x": 120, "y": 10 },
+      "switchConfig": {
+        "facingEdgeId": "E_HS_THROAT",
+        "straightEdgeId": "E_Y1_E",
+        "divergingEdgeId": "E_LAD_E1",
+        "initialState": "straight",
+        "throwDurationSec": 2.5
+      }
+    },
+    {
+      "id": "SW_Y2_W",
+      "name": "W3",
+      "kind": "switch",
+      "pos": { "x": -110, "y": 18 },
+      "switchConfig": {
+        "facingEdgeId": "E_LAD_W1",
+        "straightEdgeId": "E_Y2_W",
+        "divergingEdgeId": "E_R1_W",
+        "initialState": "straight",
+        "throwDurationSec": 2.5
+      }
+    },
+    {
+      "id": "SW_XO_S",
+      "name": "X2",
+      "kind": "switch",
+      "pos": { "x": 30, "y": 18 },
+      "switchConfig": {
+        "facingEdgeId": "E_Y2_E",
+        "straightEdgeId": "E_Y2_W",
+        "divergingEdgeId": "E_XO",
+        "initialState": "straight",
+        "throwDurationSec": 2.5
+      }
+    },
+    {
+      "id": "SW_Y2_E",
+      "name": "E3",
+      "kind": "switch",
+      "pos": { "x": 85, "y": 18 },
+      "switchConfig": {
+        "facingEdgeId": "E_LAD_E1",
+        "straightEdgeId": "E_Y2_E",
+        "divergingEdgeId": "E_R1_E",
+        "initialState": "straight",
+        "throwDurationSec": 2.5
+      }
+    },
+    {
+      "id": "N_R1_W",
+      "kind": "junction",
+      "pos": { "x": -75, "y": 26 }
+    },
+    {
+      "id": "N_R1_E",
+      "kind": "junction",
+      "pos": { "x": 50, "y": 26 }
+    },
+    {
+      "id": "SW_HS_SPLIT",
+      "name": "H1",
+      "kind": "switch",
+      "pos": { "x": 155, "y": 10 },
+      "switchConfig": {
+        "facingEdgeId": "E_HS_THROAT",
+        "straightEdgeId": "E_HS_CONN",
+        "divergingEdgeId": "E_LEAD_E",
+        "initialState": "straight",
+        "throwDurationSec": 2.5
+      }
+    },
+    {
+      "id": "SW_IND_ROOT",
+      "name": "H2",
+      "kind": "switch",
+      "pos": { "x": 185, "y": 10 },
+      "switchConfig": {
+        "facingEdgeId": "E_HS1",
+        "straightEdgeId": "E_HS_CONN",
+        "divergingEdgeId": "E_IND_LEAD",
+        "initialState": "straight",
+        "throwDurationSec": 2.5
+      }
+    },
+    {
+      "id": "N_BUF_HS1",
+      "name": "HS1 车挡",
+      "kind": "buffer",
+      "pos": { "x": 330, "y": 10 }
+    },
+    {
+      "id": "SW_P1",
+      "name": "P1岔",
+      "kind": "switch",
+      "pos": { "x": 100, "y": 38 },
+      "switchConfig": {
+        "facingEdgeId": "E_IND_LEAD",
+        "straightEdgeId": "E_P1",
+        "divergingEdgeId": "E_IND_LAD1",
+        "initialState": "straight",
+        "throwDurationSec": 2.5
+      }
+    },
+    {
+      "id": "N_BUF_P1",
+      "name": "P1 车挡",
+      "kind": "buffer",
+      "pos": { "x": -30, "y": 38 }
+    },
+    {
+      "id": "SW_P2",
+      "name": "P2岔",
+      "kind": "switch",
+      "pos": { "x": 65, "y": 46 },
+      "switchConfig": {
+        "facingEdgeId": "E_IND_LAD1",
+        "straightEdgeId": "E_P2",
+        "divergingEdgeId": "E_IND_LAD2",
+        "initialState": "straight",
+        "throwDurationSec": 2.5
+      }
+    },
+    {
+      "id": "N_BUF_P2",
+      "name": "P2 车挡",
+      "kind": "buffer",
+      "pos": { "x": -60, "y": 46 }
+    },
+    {
+      "id": "N_P3_E",
+      "kind": "junction",
+      "pos": { "x": 30, "y": 54 }
+    },
+    {
+      "id": "N_BUF_P3",
+      "name": "P3 车挡",
+      "kind": "buffer",
+      "pos": { "x": -90, "y": 54 }
+    }
+  ],
+  "edges": [
+    {
+      "id": "E_M_W",
+      "code": "M1-W",
+      "name": "干线西咽喉",
+      "allowSwitchback": true,
+      "fromNodeId": "N_PORTAL_W",
+      "toNodeId": "SW_M_W",
+      "trackType": "mainline",
+      "maxSpeedMps": 14,
+      "geometry": { "type": "line" }
+    },
+    {
+      "id": "E_M_MID",
+      "code": "M1",
+      "name": "干线正线",
+      "fromNodeId": "SW_M_W",
+      "toNodeId": "SW_M_E",
+      "trackType": "mainline",
+      "maxSpeedMps": 16,
+      "geometry": { "type": "line" }
+    },
+    {
+      "id": "E_M_E",
+      "code": "M1-E",
+      "name": "干线东咽喉",
+      "allowSwitchback": true,
+      "fromNodeId": "SW_M_E",
+      "toNodeId": "N_PORTAL_E",
+      "trackType": "mainline",
+      "maxSpeedMps": 14,
+      "geometry": { "type": "line" }
+    },
+    {
+      "id": "E_LEAD_W",
+      "code": "LW",
+      "name": "西联络线",
+      "fromNodeId": "SW_M_W",
+      "toNodeId": "SW_Y1_W",
+      "trackType": "lead",
+      "maxSpeedMps": 7,
+      "geometry": {
+        "type": "cubic",
+        "control1": { "x": -166, "y": 0 },
+        "control2": { "x": -159, "y": 10 }
+      }
+    },
+    {
+      "id": "E_LEAD_E",
+      "code": "LE",
+      "name": "东联络线",
+      "fromNodeId": "SW_HS_SPLIT",
+      "toNodeId": "SW_M_E",
+      "trackType": "lead",
+      "maxSpeedMps": 7,
+      "geometry": {
+        "type": "cubic",
+        "control1": { "x": 169, "y": 10 },
+        "control2": { "x": 176, "y": 0 }
+      }
+    },
+    {
+      "id": "E_Y1_W",
+      "code": "Y1-W",
+      "name": "编组 1 线 (西)",
+      "fromNodeId": "SW_Y1_W",
+      "toNodeId": "SW_XO_N",
+      "trackType": "yard",
+      "maxSpeedMps": 7,
+      "geometry": { "type": "line" }
+    },
+    {
+      "id": "E_Y1_E",
+      "code": "Y1-E",
+      "name": "编组 1 线 (东)",
+      "fromNodeId": "SW_XO_N",
+      "toNodeId": "SW_Y1_E",
+      "trackType": "yard",
+      "maxSpeedMps": 7,
+      "geometry": { "type": "line" }
+    },
+    {
+      "id": "E_LAD_W1",
+      "code": "LW1",
+      "name": "西梯线 1",
+      "fromNodeId": "SW_Y1_W",
+      "toNodeId": "SW_Y2_W",
+      "trackType": "lead",
+      "maxSpeedMps": 6,
+      "geometry": {
+        "type": "cubic",
+        "control1": { "x": -131, "y": 10 },
+        "control2": { "x": -124, "y": 18 }
+      }
+    },
+    {
+      "id": "E_LAD_E1",
+      "code": "LE1",
+      "name": "东梯线 1",
+      "fromNodeId": "SW_Y2_E",
+      "toNodeId": "SW_Y1_E",
+      "trackType": "lead",
+      "maxSpeedMps": 6,
+      "geometry": {
+        "type": "cubic",
+        "control1": { "x": 99, "y": 18 },
+        "control2": { "x": 106, "y": 10 }
+      }
+    },
+    {
+      "id": "E_XO",
+      "code": "XO",
+      "name": "中部渡线",
+      "fromNodeId": "SW_XO_N",
+      "toNodeId": "SW_XO_S",
+      "trackType": "lead",
+      "maxSpeedMps": 5.5,
+      "geometry": {
+        "type": "cubic",
+        "control1": { "x": 9, "y": 10 },
+        "control2": { "x": 16, "y": 18 }
+      }
+    },
+    {
+      "id": "E_Y2_W",
+      "code": "Y2-W",
+      "name": "编组 2 线 (西)",
+      "fromNodeId": "SW_Y2_W",
+      "toNodeId": "SW_XO_S",
+      "trackType": "yard",
+      "maxSpeedMps": 7,
+      "geometry": { "type": "line" }
+    },
+    {
+      "id": "E_Y2_E",
+      "code": "Y2-E",
+      "name": "编组 2 线 (东)",
+      "fromNodeId": "SW_XO_S",
+      "toNodeId": "SW_Y2_E",
+      "trackType": "yard",
+      "maxSpeedMps": 7,
+      "geometry": { "type": "line" }
+    },
+    {
+      "id": "E_R1_W",
+      "code": "R1-W",
+      "name": "绕行西端",
+      "fromNodeId": "SW_Y2_W",
+      "toNodeId": "N_R1_W",
+      "trackType": "lead",
+      "maxSpeedMps": 6,
+      "geometry": {
+        "type": "cubic",
+        "control1": { "x": -96, "y": 18 },
+        "control2": { "x": -89, "y": 26 }
+      }
+    },
+    {
+      "id": "E_R1_MID",
+      "code": "R1",
+      "name": "机车绕行线",
+      "fromNodeId": "N_R1_W",
+      "toNodeId": "N_R1_E",
+      "trackType": "runaround",
+      "maxSpeedMps": 7,
+      "geometry": { "type": "line" }
+    },
+    {
+      "id": "E_R1_E",
+      "code": "R1-E",
+      "name": "绕行东端",
+      "fromNodeId": "N_R1_E",
+      "toNodeId": "SW_Y2_E",
+      "trackType": "lead",
+      "maxSpeedMps": 6,
+      "geometry": {
+        "type": "cubic",
+        "control1": { "x": 64, "y": 26 },
+        "control2": { "x": 71, "y": 18 }
+      }
+    },
+    {
+      "id": "E_HS_THROAT",
+      "code": "HT",
+      "name": "东咽喉段",
+      "fromNodeId": "SW_Y1_E",
+      "toNodeId": "SW_HS_SPLIT",
+      "trackType": "lead",
+      "maxSpeedMps": 6.5,
+      "geometry": { "type": "line" }
+    },
+    {
+      "id": "E_HS_CONN",
+      "code": "HC",
+      "name": "牵出联络段",
+      "fromNodeId": "SW_HS_SPLIT",
+      "toNodeId": "SW_IND_ROOT",
+      "trackType": "lead",
+      "maxSpeedMps": 6.5,
+      "geometry": { "type": "line" }
+    },
+    {
+      "id": "E_HS1",
+      "code": "HS1",
+      "name": "东牵出线",
+      "fromNodeId": "SW_IND_ROOT",
+      "toNodeId": "N_BUF_HS1",
+      "trackType": "headshunt",
+      "maxSpeedMps": 7,
+      "allowSwitchback": true,
+      "geometry": { "type": "line" }
+    },
+    {
+      "id": "E_IND_LEAD",
+      "code": "IL",
+      "name": "专用线牵引股道",
+      "fromNodeId": "SW_IND_ROOT",
+      "toNodeId": "SW_P1",
+      "trackType": "lead",
+      "maxSpeedMps": 5.5,
+      "geometry": {
+        "type": "cubic",
+        "control1": { "x": 150, "y": 10 },
+        "control2": { "x": 135, "y": 38 }
+      }
+    },
+    {
+      "id": "E_P1",
+      "code": "P1",
+      "spotting": { "spotMinS": 25, "spotMaxS": 118, "parallelCars": 5, "shipper": "东郊热电厂" },
+      "name": "1 号煤炭/矿石站台",
+      "fromNodeId": "SW_P1",
+      "toNodeId": "N_BUF_P1",
+      "trackType": "platform",
+      "maxSpeedMps": 4.5,
+      "platformCargoTypes": ["coal", "ore"],
+      "geometry": { "type": "line" }
+    },
+    {
+      "id": "E_IND_LAD1",
+      "code": "PL1",
+      "name": "货台梯线 1",
+      "fromNodeId": "SW_P1",
+      "toNodeId": "SW_P2",
+      "trackType": "lead",
+      "maxSpeedMps": 5,
+      "geometry": {
+        "type": "cubic",
+        "control1": { "x": 86, "y": 38 },
+        "control2": { "x": 79, "y": 46 }
+      }
+    },
+    {
+      "id": "E_P2",
+      "code": "P2",
+      "spotting": { "spotMinS": 24, "spotMaxS": 114, "parallelCars": 4, "shipper": "华兴机械厂" },
+      "name": "2 号棚车仓库货台",
+      "fromNodeId": "SW_P2",
+      "toNodeId": "N_BUF_P2",
+      "trackType": "platform",
+      "maxSpeedMps": 4.5,
+      "platformCargoTypes": ["general"],
+      "geometry": { "type": "line" }
+    },
+    {
+      "id": "E_IND_LAD2",
+      "code": "PL2",
+      "name": "货台梯线 2",
+      "fromNodeId": "SW_P2",
+      "toNodeId": "N_P3_E",
+      "trackType": "lead",
+      "maxSpeedMps": 5,
+      "geometry": {
+        "type": "cubic",
+        "control1": { "x": 51, "y": 46 },
+        "control2": { "x": 44, "y": 54 }
+      }
+    },
+    {
+      "id": "E_P3",
+      "code": "P3",
+      "spotting": { "spotMinS": 12, "spotMaxS": 110, "parallelCars": 3, "shipper": "长青物流园" },
+      "name": "3 号集装箱/油品线",
+      "fromNodeId": "N_P3_E",
+      "toNodeId": "N_BUF_P3",
+      "trackType": "platform",
+      "maxSpeedMps": 4.5,
+      "platformCargoTypes": ["container", "fuel"],
+      "geometry": { "type": "line" }
+    }
+  ],
+  "signals": [
+    {
+      "id": "SIG_M_W_IN",
+      "name": "X1 主",
+      "kind": "main",
+      "edgeId": "E_M_W",
+      "s": 64,
+      "direction": 1,
+      "initialAspect": "red"
+    },
+    {
+      "id": "SIG_M_E_OUT",
+      "name": "D1 出",
+      "kind": "main",
+      "edgeId": "E_M_MID",
+      "s": 348,
+      "direction": 1,
+      "initialAspect": "red"
+    },
+    {
+      "id": "SIG_Y1_E_OUT",
+      "name": "T1 调",
+      "kind": "shunt",
+      "edgeId": "E_Y1_E",
+      "s": 102,
+      "direction": 1,
+      "initialAspect": "red"
+    },
+    {
+      "id": "SIG_Y1_W_OUT",
+      "name": "T2 调",
+      "kind": "shunt",
+      "edgeId": "E_Y1_W",
+      "s": 18,
+      "direction": -1,
+      "initialAspect": "red"
+    },
+    {
+      "id": "SIG_Y2_E_OUT",
+      "name": "T3 调",
+      "kind": "shunt",
+      "edgeId": "E_Y2_E",
+      "s": 38,
+      "direction": 1,
+      "initialAspect": "red",
+      "sideOverride": "left"
+    },
+    {
+      "id": "SIG_HS_W",
+      "name": "T4 牵",
+      "kind": "shunt",
+      "edgeId": "E_HS1",
+      "s": 12,
+      "direction": -1,
+      "initialAspect": "red"
+    },
+    {
+      "id": "SIG_P1_OUT",
+      "name": "T5 货",
+      "kind": "shunt",
+      "edgeId": "E_P1",
+      "s": 23,
+      "direction": -1,
+      "initialAspect": "red"
+    },
+    {
+      "id": "SIG_P2_OUT",
+      "name": "T6 货",
+      "kind": "shunt",
+      "edgeId": "E_P2",
+      "s": 23,
+      "direction": -1,
+      "initialAspect": "red"
+    },
+    {
+      "id": "SIG_P3_OUT",
+      "name": "T7 货",
+      "kind": "shunt",
+      "edgeId": "E_P3",
+      "s": 14,
+      "direction": -1,
+      "initialAspect": "red"
+    },
+    {
+      "id": "SIG_M_E_IN",
+      "name": "X2 主",
+      "kind": "main",
+      "edgeId": "E_M_E",
+      "s": 24,
+      "direction": -1,
+      "initialAspect": "red"
+    },
+    {
+      "id": "SIG_M_W_OUT",
+      "name": "D2 出",
+      "kind": "main",
+      "edgeId": "E_M_MID",
+      "s": 24,
+      "direction": -1,
+      "initialAspect": "red"
+    }
+  ],
+  "scenery": [
+    {
+      "id": "SC_BALLAST_YARD",
+      "kind": "ballast_pad",
+      "x": -185,
+      "y": -6,
+      "w": 525,
+      "h": 40
+    },
+    {
+      "id": "SC_BALLAST_IND",
+      "kind": "ballast_pad",
+      "x": -102,
+      "y": 32,
+      "w": 222,
+      "h": 30
+    },
+    {
+      "id": "SC_SIG_BOX",
+      "kind": "signal_box",
+      "x": 128,
+      "y": -16,
+      "w": 18,
+      "h": 10,
+      "text": "联锁信号楼"
+    },
+    {
+      "id": "SC_P1_PLAT",
+      "kind": "platform",
+      "x": -28,
+      "y": 31.5,
+      "w": 106,
+      "h": 4.2,
+      "text": "P1 散货煤炭卸车台"
+    },
+    {
+      "id": "SC_COAL_1",
+      "kind": "coal_pile",
+      "x": -8,
+      "y": 29,
+      "w": 36,
+      "h": 4
+    },
+    {
+      "id": "SC_P2_PLAT",
+      "kind": "warehouse",
+      "x": -58,
+      "y": 48.8,
+      "w": 92,
+      "h": 3.4,
+      "text": "P2 工业棚车仓库"
+    },
+    {
+      "id": "SC_P3_PAD",
+      "kind": "container_pad",
+      "x": -88,
+      "y": 56.8,
+      "w": 102,
+      "h": 11,
+      "text": "P3 集装箱 / 油品装卸场"
+    },
+    {
+      "id": "SC_YARD_TITLE",
+      "kind": "label",
+      "x": -25,
+      "y": -18,
+      "text": "OAKRIDGE INDUSTRIAL YARD · 橡树岭工业支线编组场",
+      "fontSize": 6.5
+    },
+    {
+      "id": "SC_TREE_1",
+      "kind": "foliage",
+      "x": -230,
+      "y": 24,
+      "w": 16,
+      "h": 16
+    },
+    {
+      "id": "SC_TREE_2",
+      "kind": "foliage",
+      "x": -212,
+      "y": 31,
+      "w": 13,
+      "h": 13
+    },
+    {
+      "id": "SC_TREE_3",
+      "kind": "foliage",
+      "x": 245,
+      "y": -17,
+      "w": 14,
+      "h": 14
+    },
+    {
+      "id": "SC_TREE_4",
+      "kind": "foliage",
+      "x": 265,
+      "y": -14,
+      "w": 11,
+      "h": 11
+    }
+  ],
+  "initialConsists": [
+    {
+      "id": "SHUNTER_01",
+      "name": "SW-07 调车机",
+      "edgeId": "E_Y1_E",
+      "headS": 50,
+      "dir": -1,
+      "maxSpeedMps": 6.5,
+      "accelMps2": 1.0,
+      "decelMps2": 1.5,
+      "vehicles": [
+        {
+          "id": "V_SW07",
+          "code": "SW-07",
+          "kind": "shunter",
+          "length": 11.5,
+          "width": 3.1,
+          "color": "#C49347",
+          "cargoType": "none",
+          "cargoLoaded": false,
+          "isLocomotive": true
+        }
+      ]
+    },
+    {
+      "id": "TRAIN_402",
+      "name": "进站货列 #402",
+      "edgeId": "E_Y1_W",
+      "headS": 115,
+      "dir": 1,
+      "maxSpeedMps": 6,
+      "vehicles": [
+        {
+          "id": "V_402_1",
+          "code": "G-104",
+          "kind": "gondola",
+          "length": 13.5,
+          "width": 3.0,
+          "color": "#5F6E57",
+          "cargoType": "coal",
+          "cargoLoaded": true,
+          "destinationHint": "P1",
+          "isLocomotive": false
+        },
+        {
+          "id": "V_402_2",
+          "code": "G-108",
+          "kind": "gondola",
+          "length": 13.5,
+          "width": 3.0,
+          "color": "#5F6E57",
+          "cargoType": "ore",
+          "cargoLoaded": true,
+          "destinationHint": "P1",
+          "isLocomotive": false
+        },
+        {
+          "id": "V_402_3",
+          "code": "B-219",
+          "kind": "boxcar",
+          "length": 14.5,
+          "width": 3.1,
+          "color": "#9E4B3B",
+          "cargoType": "general",
+          "cargoLoaded": true,
+          "destinationHint": "P2",
+          "isLocomotive": false
+        },
+        {
+          "id": "V_402_4",
+          "code": "T-305",
+          "kind": "tankcar",
+          "length": 13.8,
+          "width": 3.0,
+          "color": "#D9D2C5",
+          "cargoType": "fuel",
+          "cargoLoaded": true,
+          "destinationHint": "P3",
+          "isLocomotive": false
+        }
+      ]
+    },
+    {
+      "id": "CUT_P3",
+      "name": "待发集装箱车组",
+      "edgeId": "E_P3",
+      "headS": 80,
+      "dir": -1,
+      "maxSpeedMps": 6,
+      "vehicles": [
+        {
+          "id": "V_P3_1",
+          "code": "F-511",
+          "kind": "flatcar",
+          "length": 16.5,
+          "width": 3.0,
+          "color": "#596B78",
+          "cargoType": "container",
+          "cargoLoaded": true,
+          "destinationHint": "东干线",
+          "isLocomotive": false
+        },
+        {
+          "id": "V_P3_2",
+          "code": "F-512",
+          "kind": "flatcar",
+          "length": 16.5,
+          "width": 3.0,
+          "color": "#9E4B3B",
+          "cargoType": "container",
+          "cargoLoaded": true,
+          "destinationHint": "东干线",
+          "isLocomotive": false
+        }
+      ]
+    }
+  ]
+}

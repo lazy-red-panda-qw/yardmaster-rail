@@ -1,0 +1,36 @@
+{
+  "name": "yardmaster-rail",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A browser-based rail yard game about shunting, signaling and mixed freight and passenger traffic.",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@11.22.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "convert:yokkaichi": "node tools/osm-converter/run.mjs yokkaichi",
+    "convert:maps": "node tools/osm-converter/run.mjs all",
+    "check:maps": "node tools/osm-converter/run.mjs all --check",
+    "dev:signals44": "vite --mode signals44 --host 127.0.0.1 --port 5144 --strictPort",
+    "build:signals44": "tsc --noEmit && vite build --mode signals44 --outDir signals44/dist",
+    "preview:signals44": "vite preview --mode signals44 --outDir signals44/dist --host 127.0.0.1 --port 4144 --strictPort",
+    "check:surveys": "node tools/maps/survey.cjs && node tools/maps/harbour.cjs"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "esbuild": "^0.25.12",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0",
+    "vitest": "^3.0.5"
+  }
+}

@@ -1,0 +1,14 @@
+.ym-pill-tray.ym-shunting-tabs { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.ym-kick, .ym-block-order { font-variant-numeric: tabular-nums; }
+.ym-kick label, .ym-kick-row { display: flex; align-items: center; gap: 6px; }
+.ym-kick .ym-select { min-width: 0; flex: 1; }
+.ym-kick button { white-space: nowrap; }
+.ym-kick small { color: #dfbd8c; line-height: 1.5; }
+.ym-trajectory { font-size: 12px; border-left: 2px solid #cb9658; background: #bc945216; line-height: 1.65; padding: 4px 7px; }
+.ym-trajectory .safe { color: #a8c794; }
+.ym-trajectory .rough { color: #f19a77; }
+.ym-block-order { font-size: 11px; line-height: 1.7; color: #dfc496; margin: 5px 0; }
+.ym-block-order > div { display: flex; flex-wrap: wrap; gap: 3px; margin: 3px 0; }
+.ym-block-order i { border-top: 3px solid; border-radius: 2px; font-style: normal; background: #c9b58a16; padding: 0 5px; }
+.ym-block-order .misplaced { background: #763f2e; color: #f4c7a8; }
+.ym-block-order button { font-size: 11px; cursor: pointer; color: #b1c7c4; background: none; border: 0; }

@@ -1,0 +1,984 @@
+{
+  "DF7G": {
+    "name": "DF7G",
+    "note": "四方红白型。白色低短罩后是横向双前窗，长机罩贴近司机室后墙，只在两侧留下朝长端的窄观察窗。红白斜纹收在端梁。",
+    "cab": true,
+    "refs": [
+      {
+        "name": "Blair Yu，2016，上海站 0039 高位照",
+        "url": "https://blair-train.blogspot.com/2016/11/7g.html"
+      },
+      {
+        "name": "MNXANL，2017，上海站 0039 长罩端",
+        "url": "https://commons.wikimedia.org/wiki/File:201704_DF7G-0039_at_Shanghai_Station.jpg"
+      },
+      {
+        "name": "中车戚墅堰，2016，DF7G型电传动调车内燃机车",
+        "url": "https://crrcgc.cc/qsy/2016-04/22/article_8B425A03F0B149B1AE3CAB103A174798.html"
+      },
+      {
+        "name": "中国中车，2016，侧向产品照及技术参数",
+        "url": "https://www.crrcgc.cc/crrcgc/2015-12/04/article_8EEA3936CA524CC8AD8B4E7F30ED963F.html"
+      },
+      {
+        "name": "非人狂想屋，2015，四方与二七型照片",
+        "url": "https://www.trainnets.com/archives/5955"
+      }
+    ],
+    "region": "CN",
+    "load": "vehicle"
+  },
+  "HXN3B": {
+    "name": "HXN3B",
+    "note": "以磁山站 0274 为主。高罩中央穿过后窗之间，橙色顶面延伸到电气及动力室，冷却区和尾端的制动通风分开。",
+    "cab": true,
+    "refs": [
+      {
+        "name": "Liuxingy，2024，0274 短罩端",
+        "url": "https://commons.wikimedia.org/wiki/File:HXN3B-0274在磁山站_01.jpg"
+      },
+      {
+        "name": "同车长罩端",
+        "url": "https://commons.wikimedia.org/wiki/File:HXN3B-0274在磁山站_02.jpg"
+      },
+      {
+        "name": "磁山站 0215，2024",
+        "url": "https://commons.wikimedia.org/wiki/File:HXN3B-0215在磁山站.jpg"
+      },
+      {
+        "name": "贲红站 0087，2025",
+        "url": "https://commons.wikimedia.org/wiki/File:HXN3B-0087于贲红站内.jpg"
+      },
+      {
+        "name": "洛阳机务段 0276，2025",
+        "url": "https://commons.wikimedia.org/wiki/File:HXN3B-0276于洛阳机务段内.jpg"
+      },
+      {
+        "name": "随州站 0240，2026",
+        "url": "https://commons.wikimedia.org/wiki/File:HXN3B-0240于汉丹铁路随州站内.jpg"
+      },
+      {
+        "name": "中车大连，2017，HXN3B型交流传动调车内燃机车",
+        "url": "https://www.crrcgc.cc/dl/2017-10/19/article_EA41DB94C35846399C8A36030766484D.html"
+      },
+      {
+        "name": "非人狂想屋，2015，下线与运用照片、各室排列",
+        "url": "https://www.trainnets.com/archives/5652"
+      },
+      {
+        "name": "中国中车，2022，高原型斜前方实拍",
+        "url": "https://x.com/crrc_global/status/1560137291812814849"
+      },
+      {
+        "name": "哈尔滨大功率机车检修段检修采购明细，销售信息转载，网页年份未标明",
+        "url": "https://www.qianlima.com/bid-578283699.html"
+      }
+    ],
+    "region": "CN",
+    "load": "vehicle"
+  },
+  "JRC_HC85": {
+    "name": "HC85",
+    "note": "黑色额顶、包角风挡和中央贯通门连成弧面，白色车肩在两侧上翻。车身仅有一组集中空调。",
+    "cab": false,
+    "refs": [
+      {
+        "name": "JR东海，2019，名称与标志说明及外形图",
+        "url": "https://jr-central.co.jp/news/release/_pdf/000040122.pdf"
+      },
+      {
+        "name": "日本車輌製造，2022，量产型",
+        "url": "https://www.n-sharyo.co.jp/business/tetsudo/topics/tp220603.html"
+      },
+      {
+        "name": "日本車輌产品正侧照",
+        "url": "https://www.n-sharyo.co.jp/business/tetsudo/pages/jrc-hc85.htm"
+      },
+      {
+        "name": "JR东海，沿线运行摄影",
+        "url": "https://market.jr-central.co.jp/shop/c/cHC85/"
+      },
+      {
+        "name": "Yamatyuu，HC85 车顶空调",
+        "url": "https://yamatyuu.net/other/train/cjrc_hc85/index.html"
+      },
+      {
+        "name": "RailFile，2023，クモハ85-303 山侧与海侧摄影索引",
+        "url": "https://railfile.jp/central/car/2023/02/mc85-303.html"
+      }
+    ],
+    "region": "JP",
+    "load": "vehicle"
+  },
+  "JNR_DE10": {
+    "name": "DE10",
+    "note": "长短机罩夹着偏中置驾驶室，两个方向都有观察窗。长端三轴、短端两轴，散热器装在长端。",
+    "cab": true,
+    "refs": [
+      {
+        "name": "よっち，2025，爱知机务段 DE10-1557",
+        "url": "https://ameblo.jp/yocc-7019/entry-12949334748.html"
+      },
+      {
+        "name": "SHIKOKU’S World，《DE10》分件与散热器特写，2026 查阅",
+        "url": "https://www.shikoku.org.uk/JR/CAR/DE10.htm"
+      },
+      {
+        "name": "Train-Directory，2023，DE10-1654",
+        "url": "https://train-directory.net/photos/file/85994/"
+      },
+      {
+        "name": "JR撮影日記，DE10-1095 司机室开放日",
+        "url": "https://seespeed1971.hatenablog.com/entry/53367292"
+      },
+      {
+        "name": "キマロキ，DE10-88 驾驶室内向长罩观察",
+        "url": "https://ameblo.jp/dd51-745/entry-12607267412.html"
+      },
+      {
+        "name": "なちP紀行，2022，1557 号牵引 HC85",
+        "url": "https://co-7011pn.hatenablog.com/entry/2022/10/18/000000"
+      },
+      {
+        "name": "日本运输安全委员会，2016，RA2016-2-1 附图6、7",
+        "url": "https://jtsb.mlit.go.jp/railway/rep-acci/RA2016-2-1.pdf#page=40"
+      }
+    ],
+    "region": "JP",
+    "load": "vehicle"
+  },
+  "JRC_KIHA75": {
+    "name": "キハ75",
+    "note": "快速みえ由两组两辆编成，第二、三辆的驾驶端相对。中央浅色贯通门与黑色窗带、两组空调和排气口是主要识别点。",
+    "cab": false,
+    "refs": [
+      {
+        "name": "鉄道関連趣味の部屋，2013，关西本线快速みえ、B509 和 B515 双向实拍",
+        "url": "https://favorite-selection.com/railwaypagekansaihonsentop1.html"
+      },
+      {
+        "name": "JR东海，2025，新旧规格对照",
+        "url": "https://jr-central.co.jp/news/release/_pdf/000044528.pdf#page=3"
+      },
+      {
+        "name": "Train Directory，2020，キハ75-202",
+        "url": "https://train-directory.net/photos/file/30071/"
+      },
+      {
+        "name": "Yamatyuu，キハ75 设备记录",
+        "url": "https://yamatyuu.net/other/train/cjrc_kiha75/index.html"
+      }
+    ],
+    "region": "JP",
+    "load": "vehicle"
+  },
+  "JRC_313_1300": {
+    "name": "313 系 1300 番台",
+    "note": "关西本线普通车。龟山侧动力车前后各有一架单臂受电弓，供电线绕开两组空调。",
+    "cab": false,
+    "refs": [
+      {
+        "name": "日本車輌，313 系",
+        "url": "https://www.n-sharyo.co.jp/business/tetsudo/pages/jrc313_1.htm"
+      },
+      {
+        "name": "きっぷうりば，2022，B500 编成",
+        "url": "https://kippu.hatenablog.jp/entry/2022/04/05/063000"
+      },
+      {
+        "name": "クモハ313-1304 实车摄影",
+        "url": "https://www.train-books.net/jrc_kumoha313-1304/"
+      },
+      {
+        "name": "1300番台设备表",
+        "url": "https://jrrollingstock.travel.coocan.jp/Urban/313-1300~jp.html"
+      }
+    ],
+    "region": "JP",
+    "load": "vehicle"
+  },
+  "SW-07": {
+    "name": "SW-07",
+    "note": "虚构工矿短机，外观借鉴 GE 70-ton。端部驾驶室朝外有宽窗，朝机罩只露两侧窄窗。游戏保留赭黄色、单排气和紧凑尺寸。",
+    "cab": true,
+    "refs": [
+      {
+        "name": "俄勒冈铁路遗产中心，2013 年 Southern Pacific 5100 号 70 吨调机照片",
+        "url": "https://www.trains-and-railroads.com/ge-70-ton"
+      },
+      {
+        "name": "Wikimedia Commons，Norfolk 703 号，2007",
+        "url": "https://commons.wikimedia.org/wiki/File:Norfolk_70_ton_Switcher_No._703_Diesel_Locomotive_-_August_2007.jpg"
+      }
+    ],
+    "region": "CN",
+    "load": "vehicle"
+  },
+  "DF4D-MAIN": {
+    "name": "DF4D 货运型",
+    "note": "货运型双驾驶室、内走廊。两台冷却风扇集中在同一端，电气室和动力室采用不同盖板布局。",
+    "cab": false,
+    "refs": [
+      {
+        "name": "中国中车，2016，《东风4D型货运内燃机车》",
+        "url": "https://www.crrcgc.cc/crrcgc/2016-01/19/article_04558615C6DB4C61AAD534B735B83CC7.html"
+      },
+      {
+        "name": "非人狂想屋，DF4D 型照片集，2026 查阅",
+        "url": "https://www.trainnets.com/archives/7900"
+      },
+      {
+        "name": "维基百科编者，冷却系统，2026 查阅",
+        "url": "https://zh.wikipedia.org/wiki/东风4D型内燃机车"
+      },
+      {
+        "name": "汉风论坛，DF4D 参数汇编，2026 查阅 · 全轴距及转向架轴距",
+        "url": "https://hanstyle.dyndns.dk/job.php?fid=36&fpage=59&goto=previous&rd_previous=1&tid=146874"
+      }
+    ],
+    "region": "CN",
+    "load": "vehicle"
+  },
+  "YZ25G": {
+    "name": "YZ25G",
+    "note": "弧顶绿皮硬座车，双端贯通，顶置空调各靠一端。只在车肩保留可见的涂装窄边。",
+    "cab": false,
+    "refs": [
+      {
+        "name": "中车长客，2017，《25G型铁路客车》",
+        "url": "https://www.crrcgc.cc/cccl/2017-11/08/article_F4560A3ED74948ED92359E3F4A094DF3.html"
+      },
+      {
+        "name": "Blair Yu，2016，YZ25G-351984 侧视与列车摄影",
+        "url": "https://blair-train.blogspot.com/2016/09/yz25g.html"
+      },
+      {
+        "name": "快懂百科，《YZ25G》，2026 查阅",
+        "url": "https://www.baike.com/wikiid/176345412048644966"
+      }
+    ],
+    "region": "CN",
+    "load": "vehicle"
+  },
+  "C70": {
+    "name": "C70",
+    "note": "通用敞车。中立门和门柱上缘在俯视中可见，煤堆覆盖内壁下部和钢板地面。",
+    "cab": false,
+    "refs": [
+      {
+        "name": "火车仔，2015，太原北站侧面与端部",
+        "url": "https://www.trainnets.com/archives/8507"
+      },
+      {
+        "name": "中车长江，2013，《C70(H)型通用敞车》",
+        "url": "https://www.crrcgc.cc/cj/2013-12/06/article_23666D10D04A4EC7AA4BA9388C628B4F.html"
+      },
+      {
+        "name": "中国中车 · C70 敞车图",
+        "url": "https://www.crrcgc.cc/crrcgc/2015-06/04/article_28C60A8A6D1F4F0BA38F769290231F9B.html"
+      }
+    ],
+    "region": "CN",
+    "load": "bulk"
+  },
+  "C70E": {
+    "name": "C70E",
+    "note": "按取消中立门的后期型处理。矿料表面分段下沉，装料后仍能看到侧梁和端框。",
+    "cab": false,
+    "refs": [
+      {
+        "name": "中车齐车，2023，《C70E 型通用敞车》",
+        "url": "https://www.crrcgc.cc/qqhe/2023-05/10/article_F27D164410FA4A3F8867C9A244C5268E.html"
+      },
+      {
+        "name": "中车贵阳，2015，产品照片",
+        "url": "https://www.crrcgc.cc/gy/2015-03/23/article_D2FA2125CE184E729893CE7B46C14CC8.html"
+      },
+      {
+        "name": "中车齐车，2024，升级型交付说明",
+        "url": "https://www.crrcgc.cc/qqhe/2024-07/25/article_2024072508232223237.html"
+      },
+      {
+        "name": "中国网，2026，霍林郭勒运煤现场（仅对照散煤装载）",
+        "url": "https://railway.china.com.cn/2026-02/02/content_118312215.shtml"
+      }
+    ],
+    "region": "CN",
+    "load": "bulk"
+  },
+  "P70": {
+    "name": "P70",
+    "note": "封闭棚车保留起拱顶板、接缝、上部轨道与端部百叶。内部货物由车顶遮挡。",
+    "cab": false,
+    "refs": [
+      {
+        "name": "非人狂想屋，2015 与 2024，宝成线门扇与新顶盖对照",
+        "url": "https://www.trainnets.com/archives/26642"
+      },
+      {
+        "name": "中车长江，2013，通用棚车侧前方实拍",
+        "url": "https://www.crrcgc.cc/cj/2013-12/06/article_576D452E0044498AADF0A83FA0632D7A.html"
+      },
+      {
+        "name": "中国中车，2015，P70 型棚车",
+        "url": "https://www.crrcgc.cc/crrcgc/2015-06/04/article_F298C6D36EB2460ABD4083FCD8A4D025.html"
+      },
+      {
+        "name": "中车齐车，2024，棚顶升级",
+        "url": "https://www.crrcgc.cc/qqhe/2024-07/25/article_2024072508232223237.html"
+      },
+      {
+        "name": "国家能源集团，2018，P70 段修交车实拍",
+        "url": "https://www.ceic.com/gjnyjtww/chnyxfc/201808/f1ca300464e74aed8e9b82dac1a3888c.shtml"
+      },
+      {
+        "name": "中车山东，2016，P70 技术参数",
+        "url": "https://www.crrcgc.cc/sd/2016-06/17/article_294E0A0CABE44790866F8604D5089DBE.html"
+      }
+    ],
+    "region": "CN",
+    "load": "sealed"
+  },
+  "NX70": {
+    "name": "NX70",
+    "note": "共用平车采用木地板和钢质端门。成对的 20 英尺箱集中放置，露出两端的地板与锁座。",
+    "cab": false,
+    "refs": [
+      {
+        "name": "中车齐车，2023，《NX70 型共用平车》",
+        "url": "https://www.crrcgc.cc/qqhe/2023-05/10/article_E944A6722BDB46D6A6DC6185B65F998F.html"
+      },
+      {
+        "name": "中车长江，2013，《NX70(H) 型共用车》",
+        "url": "https://www.crrcgc.cc/cj/2013-12/06/article_F949DD930BC545F6AB0F914F11A4187D.html"
+      },
+      {
+        "name": "天健网，2020，平车交付现场",
+        "url": "https://dalian.runsky.com/2020-04/03/content_6029776.html"
+      },
+      {
+        "name": "湖南在线，2020，株洲平车交付",
+        "url": "https://hunan.voc.com.cn/article/202007/202007130914323490.html"
+      }
+    ],
+    "region": "CN",
+    "load": "container"
+  },
+  "G70K": {
+    "name": "G70K",
+    "note": "卧式轻油罐。中央人孔两侧各有一只呼吸阀，顶部走板通向端梯。部分原图访问受限，布置按设备说明估绘。 G70K、ホキ1000、タキ1300 下层转向架中心沿用游戏采样位置。",
+    "cab": false,
+    "refs": [
+      {
+        "name": "火车仔，2015，广州石化工业站 G70K 系列照片与结构说明",
+        "url": "https://www.trainnets.com/archives/5980"
+      },
+      {
+        "name": "中国铁路 G70 系列技术资料与昆明东站照片索引，查阅于 2026 年",
+        "url": "https://zh.wikipedia.org/wiki/中国铁路G70型罐车"
+      },
+      {
+        "name": "王小燕，2016，转 K2 型转向架轴距",
+        "url": "https://www.xiaomilidoc.com/p-1024203.html"
+      }
+    ],
+    "region": "CN",
+    "load": "sealed"
+  },
+  "JRF_DF200": {
+    "name": "DF200-200",
+    "note": "双端折角驾驶室、两组动力设备和中部冷却区，下方为三台两轴转向架。以四日市 200 番台为参考。",
+    "cab": false,
+    "refs": [
+      {
+        "name": "JR 貨物，《車両の開発について》，2026 查阅",
+        "url": "https://www.jrfreight.co.jp/service/improvement/development"
+      },
+      {
+        "name": "200 番台现场记录，2018 年运用介绍",
+        "url": "https://www.ne.jp/asahi/naga-ten/marron/newpage149.html"
+      },
+      {
+        "name": "JNS Forum，2018，DF200-220 前侧摄影",
+        "url": "https://jnsforum.com/community/topic/11045-df200-in-tokyo-area/page/3/"
+      },
+      {
+        "name": "维基百科编者，DF200 设备配置，2026 查阅",
+        "url": "https://ja.wikipedia.org/wiki/JR貨物DF200形ディーゼル機関車"
+      },
+      {
+        "name": "日本运输安全委员会，2016，RA2016-2-1 附图6、7",
+        "url": "https://jtsb.mlit.go.jp/railway/rep-acci/RA2016-2-1.pdf#page=40"
+      }
+    ],
+    "region": "JP",
+    "load": "vehicle"
+  },
+  "HOKI_1000": {
+    "name": "ホキ1000",
+    "note": "封闭粉料漏斗车，顶部走台与端梯分层。实拍尚无可读的盖数与间距，省略单独圆盖。煤与矿石为游戏业务，内容物保持遮挡。",
+    "cab": false,
+    "refs": [
+      {
+        "name": "南野クラフト，2010，1990 年富田站试作车实拍",
+        "url": "https://n-craft-s.seesaa.net/article/201003article_2.html"
+      },
+      {
+        "name": "F-Kawasaki，ホキ1000-21 侧面",
+        "url": "https://f-kawasaki.sakura.ne.jp/car/hoki01000/hoki1000-21.htm"
+      },
+      {
+        "name": "NETRAIN，JR ホキ1000 形式与装卸说明",
+        "url": "https://netrain.makibisi.net/trainphoto/jr/hoki1000.htm"
+      },
+      {
+        "name": "鉄道ホビダス，2006，TR213 同族参考",
+        "url": "https://rail.hobidas.com/bogie/archives/2006/02/tr2131.html"
+      }
+    ],
+    "region": "JP",
+    "load": "sealed"
+  },
+  "WAMU_80000": {
+    "name": "ワム80000",
+    "note": "两固定轴棚车。浅弧形顶板横向分格，沿车身两侧可见滑门上导轨。",
+    "cab": false,
+    "refs": [
+      {
+        "name": "日立评论，1971 年 11 月，产品介绍，第 11 页",
+        "url": "https://www.hitachihyoron.com/jp/pdf/1971/11/1971_11_00_sinseihin.pdf#page=11"
+      },
+      {
+        "name": "模景を行く，2019，马桥工厂实拍",
+        "url": "https://ameblo.jp/mokei121016/entry-12557697100.html"
+      },
+      {
+        "name": "ばんの鉄道，初期量产车屋顶",
+        "url": "https://ban641001.com/entry/wamu80000-unown4"
+      }
+    ],
+    "region": "JP",
+    "load": "sealed"
+  },
+  "KOKI_107": {
+    "name": "コキ107",
+    "note": "灰色开放骨架。斜撑压在风缸上方，梁间露出轨道。箱位避开手制动轮和踏板，可配五个小箱、三个中箱或两个大箱。",
+    "cab": false,
+    "refs": [
+      {
+        "name": "JR 貨物，車両の開発について",
+        "url": "https://www.jrfreight.co.jp/service/improvement/development.html"
+      },
+      {
+        "name": "日本車輌，貨車",
+        "url": "https://www.n-sharyo.co.jp/business/transport/prod_freightcar.html"
+      },
+      {
+        "name": "クマネット，2013，东京货运站车端、车架和 FT3A 转向架多角度特写",
+        "url": "https://www.ku-ma.net/railroad/20130505/KOKI107.html"
+      },
+      {
+        "name": "F-Kawasaki · コキ107-47 实车侧面",
+        "url": "https://f-kawasaki.sakura.ne.jp/car/koki00107/koki107-47.htm"
+      },
+      {
+        "name": "日本运输安全委员会，2019，RA2019-4-1 §2.3.3.2",
+        "url": "https://jtsb.mlit.go.jp/railway/rep-acci/RA2019-4-1.pdf#page=14"
+      }
+    ],
+    "region": "JP",
+    "load": "container"
+  },
+  "TAKI_1000": {
+    "name": "タキ1000",
+    "note": "绿灰汽油罐，中腹加宽、两端收窄。中央短工作台、侧梯和压力附件集中在罐顶。",
+    "cab": false,
+    "refs": [
+      {
+        "name": "日本車輌，45 吨汽油罐车",
+        "url": "https://www.n-sharyo.co.jp/business/transport/prod_freightcar.html"
+      },
+      {
+        "name": "走ルンですノート，2022，根岸实拍",
+        "url": "https://mc127-100.hatenablog.com/entry/2022/01/14/181927"
+      },
+      {
+        "name": "TOMIX，タキ1000 实车介绍与车端细部",
+        "url": "https://www.tomytec.co.jp/tomix/report/ho/taki1000/tk1000_1.html"
+      },
+      {
+        "name": "根岸站，2013，タキ1000-865 与 FT21",
+        "url": "https://g-gauge.world.coocan.jp/KASHA/JRF-TAKI-1000.html"
+      }
+    ],
+    "region": "JP",
+    "load": "sealed"
+  },
+  "GE_ES44AC": {
+    "name": "GE ES44AC",
+    "note": "宽鼻安全驾驶室的风挡为折角式。大翼式冷却区覆盖长罩末端，顶部网面遮住内部机械。",
+    "cab": true,
+    "refs": [
+      {
+        "name": "RRPictureArchives · BNSF 5971 正侧面",
+        "url": "https://www.rrpicturearchives.net/showPicture.aspx?id=4800145"
+      },
+      {
+        "name": "Switchman Images · UP 7964，2013",
+        "url": "https://switchmanimages.com/cdn/shop/products/20130303_up7964_1200x.jpg?v=1641933722"
+      },
+      {
+        "name": "Peter Wittmann · UP 5478，2005",
+        "url": "https://www.railroadpictures.de/bilder/USA/USA-UP/ES44AC/komprimiert/ES44AC-5478-1.jpg"
+      },
+      {
+        "name": "Wabtec，ES44AC Locomotive，2026 查阅",
+        "url": "https://www.wabteccorp.com/locomotive/heavy-haul-locomotives/es44ac-locomotive"
+      },
+      {
+        "name": "Meteorcomm，2012，CSX 985，车顶俯拍图 3",
+        "url": "https://railroads.dot.gov/sites/fra.dot.gov/files/fra_net/2790/CSX985LocomotiveNoiseTestReport.pdf#page=6"
+      },
+      {
+        "name": "Wikimedia Commons，BNSF 5947，2026 查阅",
+        "url": "https://commons.wikimedia.org/wiki/File:BNSF_5947_GE_ES44AC.jpg"
+      },
+      {
+        "name": "SpeedShot Train Photography，UP 5458 高位摄影",
+        "url": "https://www.railpictures.net/photo/834463/"
+      },
+      {
+        "name": "加拿大太平洋 8906 图集",
+        "url": "https://www.rrpicturearchives.net/locomotives/cp-8906/161337"
+      }
+    ],
+    "region": "US",
+    "load": "vehicle"
+  },
+  "EMD_GP38_2": {
+    "name": "EMD GP38-2",
+    "note": "短鼻低、长罩高，长端只在高罩两侧露出观察窗。制动风扇旁分设排气管，远端另有一对散热风扇。",
+    "cab": true,
+    "refs": [
+      {
+        "name": "EMD，1975 年修订，原厂第 23 页总图及顶视图",
+        "url": "https://static1.squarespace.com/static/624efffd8ef1885fd8ab5ca1/t/64e494ee08a23457e7192423/1758061382489/EMD-SPEC-LOCO-GP38-2-SPEC-8090-JAN72-JUL75.pdf#page=23"
+      },
+      {
+        "name": "EMD，1972，1975 修订，GP38-2 Specification 8090，第 23 页",
+        "url": "https://www.chartertoconductor.com/wp-content/uploads/2021/07/EMD-Locomotive-Specification-Book-GP38-2-SPEC8090-03JAN72.pdf#page=23"
+      },
+      {
+        "name": "Craig Zeni，1999，NS 5165 高位车顶摄影",
+        "url": "https://trainweb.us/zeniphotos/roofer/roofermadness.html"
+      },
+      {
+        "name": "Conrail Historical Society，GP38-2 摄影集，2026 查阅",
+        "url": "https://conrailphotos.thecrhs.org/galleries/surviving-gp38-2s"
+      },
+      {
+        "name": "RailroadPictures，BNSF GP38-2 系列",
+        "url": "https://railroadpictures.de/html/archivbaureihe.php?Param=%7C0%7CUSA-BNSF%7CGP38-2%7C0%7C0%7C0"
+      }
+    ],
+    "region": "US",
+    "load": "vehicle"
+  },
+  "AMFLEET_I": {
+    "name": "Amfleet I",
+    "note": "不锈钢筒形车体。沿车长方向压出细波纹，两端前室与贯通道收窄，顶部布置低矮通风件。",
+    "cab": false,
+    "refs": [
+      {
+        "name": "NIST，Peacock 等，2004，NISTIR 6563，Amfleet I 试验车外部照片图 2",
+        "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir6563.pdf#page=23"
+      },
+      {
+        "name": "Passenger Train Journal，50 Years of Amfleet，2026 查阅",
+        "url": "https://passengertrainjournal.com/50-years-of-amfleet/"
+      },
+      {
+        "name": "Barraclou，Amtrak 客车实拍，2026 查阅",
+        "url": "https://www.barraclou.com/rail/coaches/amtrak.html"
+      }
+    ],
+    "region": "US",
+    "load": "vehicle"
+  },
+  "BETHGON": {
+    "name": "BethGon",
+    "note": "BethGon II 型长铝煤车。中央梁两侧是下沉槽，端部底板抬高。空车才显示内部承载结构。",
+    "cab": false,
+    "refs": [
+      {
+        "name": "FreightCar America，BethGon II 产品图和说明，未标年份",
+        "url": "https://freightcaramerica.com/railcars/gondolas/coal-bethgon-ii/"
+      },
+      {
+        "name": "Sean Lamb，2005，Rochelle 浴盆式敞车侧面",
+        "url": "https://commons.wikimedia.org/wiki/File:Bathtub_gondola_at_Rochelle.jpg"
+      },
+      {
+        "name": "Jim Pearson，2025，Bridgeport 空煤列高位实拍",
+        "url": "https://www.jimpearsonphotography.com/bnsf-8754-leads-an-empty-coal-train-westbound-through-a-cut-outside-bridgeport-nebraska/"
+      },
+      {
+        "name": "Airflow Sciences，2015，第 6 页车体原图",
+        "url": "https://www.airflowsciences.com/sites/default/files/docs/2015_National_Coal_Transportation_Airfoil.pdf#page=6"
+      }
+    ],
+    "region": "US",
+    "load": "bulk"
+  },
+  "ORE_GON": {
+    "name": "Ore Gondola",
+    "note": "取 42 英尺重货敞车作参考，锈红钢地板、高角柱和较大的端部空间与煤车区分。",
+    "cab": false,
+    "refs": [
+      {
+        "name": "TrinityRail，2,480 立方英尺重货敞车，未标年份",
+        "url": "https://www.trinityrail.com/railcars/gondolas/2480-cubic-foot-gondola/"
+      },
+      {
+        "name": "Missabe Railroad Historical Society，Ore Car Roster，未标年份",
+        "url": "https://www.missabe.com/orecars"
+      },
+      {
+        "name": "James St. John，2015，明尼苏达矿车",
+        "url": "https://commons.wikimedia.org/wiki/File:United_States_Steel_Corporation_-_Minnesota_Ore_Operations_ore_car_%28Virginia,_Minnesota,_USA%29_3_%2823483769885%29.jpg"
+      }
+    ],
+    "region": "US",
+    "load": "bulk"
+  },
+  "HICUBE_BOX": {
+    "name": "Hi-Cube",
+    "note": "以 50 英尺高棚车为参考，封闭折面车顶有横向压筋，中央滑门轨道只在屋檐旁露出。",
+    "cab": false,
+    "refs": [
+      {
+        "name": "BNSF，50 英尺高棚车设备总图，图中车辆制造于 2001—2002 年",
+        "url": "https://m.bnsf.com/ship-with-bnsf/ways-of-shipping/equipment/pdf/50ftF_BoxcarDiagram.pdf"
+      },
+      {
+        "name": "Amtrak Guy 124，2021，Union Pacific Hi-Cube Boxcar",
+        "url": "https://commons.wikimedia.org/wiki/File:Union_Pacific_Hi-Cube_Boxcar.jpg"
+      },
+      {
+        "name": "Norfolk Southern，编组场俯拍，未标年份",
+        "url": "https://www.norfolksouthern.com/en/ship-by-rail/shipping-tools/equipment/moving-railcars-into-service"
+      }
+    ],
+    "region": "US",
+    "load": "sealed"
+  },
+  "WELL_CAR": {
+    "name": "Well Car",
+    "note": "40 英尺井式模块。单箱落在井内，不遮盖两端高平台。空井能看见横梁和斜撑。游戏仍按单车计算。",
+    "cab": false,
+    "refs": [
+      {
+        "name": "Greenbrier，Maxi-Stack I，未标年份",
+        "url": "https://www.gbrx.com/railcars/maxi-stack-i-car/"
+      },
+      {
+        "name": "Sean Lamb，2005，Rochelle DTTX 724681 实车",
+        "url": "https://commons.wikimedia.org/wiki/File:DTTX_724681_20050529_IL_Rochelle.jpg"
+      },
+      {
+        "name": "RRPictureArchives，DTTX 748121 整组装箱",
+        "url": "https://www.rrpicturearchives.net/showPicture.aspx?id=6315848"
+      },
+      {
+        "name": "美国专利 US5085152A，1992，井车横梁与侧梁连接结构",
+        "url": "https://patents.google.com/patent/US5085152A"
+      }
+    ],
+    "region": "US",
+    "load": "container"
+  },
+  "DOT_117": {
+    "name": "DOT-117",
+    "note": "黑色夹套，端部防护板、罐顶保护罩、人孔、泄压件与格栅工作台分层绘制。",
+    "cab": false,
+    "refs": [
+      {
+        "name": "Greenbrier，2021，30,600 加仑 DOT 117 总图",
+        "url": "https://www.gbrx.com/wp-content/uploads/2022/01/30600-Gallon-DOT-117-Tank-Car.pdf"
+      },
+      {
+        "name": "Railbroker，2015 年造 DOT 117J 实车",
+        "url": "https://www.railbroker.com/available-listings/p/117j-tank-cars-for-sale"
+      },
+      {
+        "name": "美国交通部，2015，罐车安全标准摘要",
+        "url": "https://www.transportation.gov/mission/safety/rail-rule-summary"
+      }
+    ],
+    "region": "US",
+    "load": "sealed"
+  },
+  "DB_BR185": {
+    "name": "BR 185",
+    "note": "双弓 TRAXX 方案。绝缘子、主开关、导线和受电弓按高度叠放，高压设备与散热格栅各占独立位置。",
+    "cab": false,
+    "refs": [
+      {
+        "name": "DB Cargo Maschen，Baureihen Portfolio，2026 查阅",
+        "url": "https://werk-maschen.dbcargo.com/resource/blob/8885166/2823bad0095ecc64865fdadab9e6d77f/TFZ-Portfolio-PDF-data.pdf"
+      },
+      {
+        "name": "Jan-Christian Schulze，2008，185 320-8，Limmer",
+        "url": "https://www.bahnbilder.de/bild/deutschland~e-loks~br-185/757087/185-320-8-d-db-limmer-25072008.html"
+      },
+      {
+        "name": "Akiem，TRAXX AC2 侧图及尺寸",
+        "url": "https://www.akiem.com/wp-content/uploads/2018/07/BR-185-DE-1.pdf#page=1"
+      }
+    ],
+    "region": "EU",
+    "load": "vehicle"
+  },
+  "DB_BR294": {
+    "name": "BR 294",
+    "note": "V90 系的两罩均低于驾驶室，两个方向都有较宽的视口。排气口紧靠长端一侧，车架两端装有缓冲器。",
+    "cab": true,
+    "refs": [
+      {
+        "name": "Leonhard Groß，2026，294 618-4 侧面",
+        "url": "https://www.bahnbilder.de/1200/294-618-4-am-16052026-darmstadt-kranichstein-1442930.jpg"
+      },
+      {
+        "name": "Frank Thomas，2023，294 800-8 反向",
+        "url": "https://www.bahnbilder.de/1200/db-294-800-8-am-05052023-1335439.jpg"
+      },
+      {
+        "name": "维基百科编者，DB-Baureihe V 90，2026 查阅",
+        "url": "https://de.wikipedia.org/wiki/DB-Baureihe_V_90"
+      },
+      {
+        "name": "Bahnbilder，2025，294 828-9",
+        "url": "https://www.bahnbilder.de/bild/deutschland~dieselloks--98-80-vmax-bis-100-kmh~br-3-2945-remotorisiert-ab-294-501/1400618/portrait-der-294-828-9-saarbruecken-burbach-31032025.html"
+      },
+      {
+        "name": "Atisblog，294 776-6，2026 查阅",
+        "url": "https://www.atisblog.de/de/galerie-dieselloks-beitrag/galerie-dieselloks/db-294-776-6-in-freilassing.htm"
+      },
+      {
+        "name": "294 801-6 多角度摄影",
+        "url": "https://www.bahnbilder.de/name/galerie/kategorie/suchen/suchbegriff/294%2B801-6.html"
+      }
+    ],
+    "region": "EU",
+    "load": "vehicle"
+  },
+  "DB_IC_COACH": {
+    "name": "DB IC · Bpmz 291",
+    "note": "以 Bpmz 291 为代表。低起伏金属顶与端部前室相接，窄红线沿车肩延伸。",
+    "cab": false,
+    "refs": [
+      {
+        "name": "Wolf Frielingsdorf 摄、Dirk Frielingsdorf 整理，2017，Bpmz 二等城际车照片集",
+        "url": "https://bundesbahnbilder.blogspot.com/2017/09/bpmz-2-klasse-ic-groraumwagen.html"
+      },
+      {
+        "name": "Die Zugfolgestelle，德国客车分类图库，2026 查阅",
+        "url": "https://www.die-zugfolgestelle.de/cgi-bin/galerie.cgi?seite=2881"
+      },
+      {
+        "name": "RailroadPictures，慕尼黑 Bpmz 291.2",
+        "url": "https://www.railroadpictures.de/html/archivbaureihe.php?Param=1%7C0%7CD---DB%7CBpmz+291.2%7C0"
+      }
+    ],
+    "region": "EU",
+    "load": "vehicle"
+  },
+  "EAOS": {
+    "name": "EAOS",
+    "note": "欧洲通用敞车。空车可见钢地板及内壁，装煤后保留上弦与门柱，车端是双缓冲器。",
+    "cab": false,
+    "refs": [
+      {
+        "name": "Lokotrans，Eaos 侧视、端视和尺寸图，2015 年归档",
+        "url": "https://www.lokotrans.eu/wp-content/uploads/2015/12/produkt_list_eaos.pdf"
+      },
+      {
+        "name": "Hans van der Sluis，2015，Oberhausen West 的 DB Eaos 106",
+        "url": "https://interessante-bilder.startbilder.de/bild/bahnverkehr~gueterwagen~type-e/464142/eaos-106-db-schenker-offener-drehgestell-wagen.html"
+      },
+      {
+        "name": "Bahnbilder，2013，Eaos 装运废钢",
+        "url": "https://www.bahnbilder.de/bild/oesterreich~gueterwagen~5-gattung-e-offener-gueterwagen-der-regelbauart/199547/eaos31815341217-0-ist-mit-schrott-beladen080613.html"
+      }
+    ],
+    "region": "EU",
+    "load": "bulk"
+  },
+  "FALNS": {
+    "name": "FALNS",
+    "note": "以 Falns 183 为参考。中隔墙分开两个料仓，矿石不得盖过分仓边缘。底部卸料机构收在仓壁之下。",
+    "cab": false,
+    "refs": [
+      {
+        "name": "DB Cargo，Falns 183，最早 1981 年交付",
+        "url": "https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/f-open-bulk-freight-wagons/Falns-183-9120512"
+      },
+      {
+        "name": "Hellertal，2024，Kirchen 的 81 80 6638 675-1 侧面",
+        "url": "https://hellertal.startbilder.de/bild/deutschland~unternehmen~db-cargo-ag-ex-db-schenker-rail-deutschland-ag/854058/vierachsiger-offener-schuettgutwagen-mit-schlagartiger-schwerkraftentladung.html"
+      },
+      {
+        "name": "Bahnbilder，Falns 183.1 现场对照",
+        "url": "https://www.bahnbilder.de/bild/deutschland~gueterwagen~6-gattung-f-offener-gueterwagen-in-sonderbauart/703230/falns-1831-im-bfwittemberge-in-einem.html"
+      },
+      {
+        "name": "荷兰铁路事故调查附件 C，2016，第 31 页",
+        "url": "https://www.tweedekamer.nl/downloads/document?id=2016D21427#page=31"
+      }
+    ],
+    "region": "EU",
+    "load": "bulk"
+  },
+  "HBBINS": {
+    "name": "HBBINS",
+    "note": "两固定轴、滑动侧墙和浅弧顶。车顶闭合，滑移导轨沿两侧，侧门交接处保留中部止挡。",
+    "cab": false,
+    "refs": [
+      {
+        "name": "DB Cargo，Hbbins 306 相近型实拍及本型图纸，最早 1984 年交付",
+        "url": "https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Hbbins-306-9120592"
+      },
+      {
+        "name": "DB Schenker，2011，货车目录第 52 页",
+        "url": "https://nl.dbcargo.com/resource/blob/1430008/9767e97bb070ccbbf77efd84e7d64948/freight_wagon_catalog_v2011-data.pdf#page=52"
+      },
+      {
+        "name": "Karow900，两台 Hbbins 306 实拍，未标年份",
+        "url": "https://karow900.startbilder.de/bild/gueterwagen~deutschland~schiebewandwagen/87047/zwei-db-schiebewandwagen-vom-typ-hbbins.html"
+      },
+      {
+        "name": "Eisenbahnfreund aus der Oberpfalz，2014，Weiden 站 Hbbins 306",
+        "url": "https://pleussen1950.blogspot.com/2014/12/hbbins-306.html"
+      }
+    ],
+    "region": "EU",
+    "load": "sealed"
+  },
+  "SGNS": {
+    "name": "SGNS",
+    "note": "60 英尺开放平架。两只风缸位于梁下；三只 20 英尺箱在现有车长内重排间距，卸箱后露出横梁和轨道。",
+    "cab": false,
+    "refs": [
+      {
+        "name": "Tatravagónka，Sgns(s) 60′ 三视图，2021 年归档",
+        "url": "https://tatravagonka.sk/inc/uploads/2021/09/Sgnss-60_nahlad.pdf#page=2"
+      },
+      {
+        "name": "Eurowagon，60 英尺 Sgnss 实车图集，未标年份",
+        "url": "https://www.euro-wagon.com/en/wagons/wagon-type-sgnss-60"
+      },
+      {
+        "name": "Eurowagon · 60 英尺骨架平车原型对照",
+        "url": "https://www.euro-wagon.com/en/wagons/wagon-type-sgnss-60"
+      }
+    ],
+    "region": "EU",
+    "load": "container"
+  },
+  "ZACNS": {
+    "name": "ZACNS",
+    "note": "蓝色圆筒罐身。梯子接工作平台，阀门与顶罩位于平台中央，车端保留双缓冲器。",
+    "cab": false,
+    "refs": [
+      {
+        "name": "Wascosa，Euro Tank Car Za(c)ns 三视图，文件号 14-114-P",
+        "url": "https://www.wascosa.com/99-datenobjekte/wagenpark/Typenbl%C3%A4tter/en/kesselwagen/mineraloelkesselwagen/Kesselwagen%20Wascosa%20%20Euro%20tank%20car%C2%AE%2C%20Za%28c%29ns_EN.pdf#page=2"
+      },
+      {
+        "name": "Hellertal，95 立方米 Wascosa 实车，未标年份",
+        "url": "https://hellertal.startbilder.de/bild/Tschechien~Wagen~Guterwagen/862033/vierachsiger-grossvolumiger-wascosa-8211-euro-tank.html"
+      },
+      {
+        "name": "Hellertal，ERMEWA 四轴 Zacns 摄影",
+        "url": "https://hellertal.startbilder.de/bild/Tschechien~Wagen~Guterwagen/450541/vierachsiger-drehgestell-kesselwagen-zacns-der-vermietungsfirma-ermewa.html"
+      }
+    ],
+    "region": "EU",
+    "load": "sealed"
+  },
+  "JRC_LOCAL": {
+    "name": "普通车 · 旧局",
+    "note": "旧局普通车以早期キハ25内燃车为视觉参考。近郊型车体，保留两组空调，省去电车的受电弓与贯通门上方灯组。",
+    "cab": false,
+    "refs": [
+      {
+        "name": "日本車輌，2011，キハ25形",
+        "url": "https://www.n-sharyo.co.jp/business/tetsudo/pages/jrc-kiha25.htm"
+      },
+      {
+        "name": "武丰线キハ25-105 斜前照",
+        "url": "https://www.torepa21.com/html/a-l94dc25tkty1e7.html"
+      },
+      {
+        "name": "Yamatyuu，キハ25",
+        "url": "https://yamatyuu.net/other/train/cjrc_kiha25/index.html"
+      }
+    ],
+    "region": "JP",
+    "load": "vehicle"
+  },
+  "TAKI_1300": {
+    "name": "タキ1300",
+    "note": "白灰色散装水泥罐，单装料口与单侧梯。下方卸料机构被罐体遮住。",
+    "cab": false,
+    "refs": [
+      {
+        "name": "日本車輌，2025，第 196 期报告第 4 页",
+        "url": "https://www.n-sharyo.co.jp/finance/196R6_250630_houkoku.pdf#page=4"
+      },
+      {
+        "name": "熊倉孝之輔，2023，稻泽站实拍",
+        "url": "https://rail.hobidas.com/rmnews/486524/"
+      },
+      {
+        "name": "鉄道関連趣味の部屋，2023，丰川出厂多角度照片",
+        "url": "https://favorite-selection.com/railwaypage_today_photo_20231018_top1.html"
+      },
+      {
+        "name": "车型结构，查阅于 2026 年",
+        "url": "https://ja.wikipedia.org/wiki/JR貨物タキ1300形貨車"
+      },
+      {
+        "name": "鉄道ホビダス，2006，TR213 同族参考",
+        "url": "https://rail.hobidas.com/bogie/archives/2006/02/tr2131.html"
+      }
+    ],
+    "region": "JP",
+    "load": "sealed"
+  },
+  "EMD_SW1500": {
+    "name": "EMD SW1500",
+    "note": "单长罩、端部司机室、双排气管和远端散热格栅。朝机罩的窄窗与另一端大窗分开布置。",
+    "cab": true,
+    "refs": [
+      {
+        "name": "EMD，1973，Western Pacific SW1500 Operator’s Manual，第 5 页图 0-1",
+        "url": "https://www.wplives.org/wphistory_wp_documents/WP_SW1500_OPERATORS_MANUAL.pdf#page=5"
+      },
+      {
+        "name": "R. Craig，1972，EMD 114 号示范车实拍",
+        "url": "https://www.thedieselshop.us/EMDopen-1A.HTML"
+      },
+      {
+        "name": "HawkinsRails，Chattahoochee Industrial 1554",
+        "url": "https://hawkinsrails.net/shortlines/vso/vso.htm"
+      },
+      {
+        "name": "Brian Ziegler，CEFX 1572，威斯康星州",
+        "url": "https://www.railpictures.net/viewphoto.php?id=671236"
+      }
+    ],
+    "region": "US",
+    "load": "vehicle"
+  }
+}

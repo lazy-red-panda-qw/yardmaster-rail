@@ -1,0 +1,37 @@
+.ym-brake-panel {
+  padding: 6px 8px;
+  margin: 4px 0;
+  border-left: 2px solid #aa8858;
+  background: #c9b2880e;
+  color: #ddceb6;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.ym-brake-line { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.ym-brake-line + .ym-brake-line, .ym-brake-panel small { margin-top: 5px; }
+.ym-brake-line b, .ym-brake-panel strong { color: #efbb78; }
+.ym-brake-line input { accent-color: #d2a463; width: 65px; flex: 1; }
+.ym-brake-panel progress { width: 100%; height: 6px; accent-color: #cc994e; }
+.ym-brake-panel small { display: block; color: #c1b199; }
+.ym-rollaway {
+  position: absolute;
+  z-index: 10;
+  left: 50%;
+  top: 42px;
+  transform: translateX(-50%);
+  display: grid;
+  gap: 4px;
+}
+.ym-rollaway button, .ym-brake-panel.rolling {
+  color: #ffe1b2;
+  background: #733f31;
+  border: 1px solid #d7a46a;
+  padding: 7px 10px;
+  border-radius: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.ym-rollaway button { cursor: pointer; }
+@media (prefers-reduced-motion: no-preference) {
+  .ym-rollaway button { animation: ym-roll-pulse .8s ease-in-out infinite alternate; }
+}
+@keyframes ym-roll-pulse { to { background-color: #955633; } }
