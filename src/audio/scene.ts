@@ -2,8 +2,9 @@ import type { ConsistGeometrySnapshot, MapBounds, SimState, Vec2, Vehicle } from
 
 export interface Listener { cx: number; cy: number; zoom: number; viewBounds: MapBounds }
 export type Geometry = Record<string, ConsistGeometrySnapshot>;
-export type Loop = 'diesel' | 'traction' | 'rail' | 'brake' | 'air' | 'servo';
-export type Strike = 'couple' | 'release' | 'latch' | 'notice';
+export type Loop = 'diesel' | 'power' | 'traction' | 'rail' | 'brake' | 'air' | 'servo';
+const clacks = ['jointA','jointB','jointC'] as const;
+export type Strike = 'couple' | 'release' | 'latch' | 'notice' | typeof clacks[number];
 export type Channel = 'trains' | 'equipment' | 'alerts';
 export interface Mix { gain: number; pan: number; cutoff: number; rate: number }
 export interface Voice extends Mix { key: string; sound: Loop; channel: Channel }
@@ -21,7 +22,11 @@ export function spatialMix(cam: Listener, pos: Vec2) {
   const distance = Math.hypot(dx, dy, altitude);
   const outside = Math.hypot(Math.max(0, Math.abs(dx)-width/2), Math.max(0, Math.abs(dy)-height/2));
   const gain = 1 / (1 + (distance/35)**2) / (1 + (outside/22)**2);
-  return { gain, pan: clamp(1.7*dx/width, -0.94, 0.94), cutoff: 750 + 11250*Math.sqrt(gain) };
+  // A broad open-air image. A nearby engine should never jump to one ear
+  // just because the player zoomed in. Off-screen ambience narrows again.
+  const azimuth = Math.tanh(dx / Math.max(20, 0.4*width));
+  const pan = 0.22 * azimuth * (0.6 + 0.4*Math.sqrt(gain)) / (1 + outside/75);
+  return { gain, pan, cutoff: 980 + 14200*Math.sqrt(gain) };
 }
 
 function engine(v: Vehicle): 'traction' | 'diesel' | undefined {
@@ -34,6 +39,8 @@ interface Snapshot {
   time: number;
   dispatched: number;
   speeds: Map<string, number>;
+  engineLoad: Map<string, number>;
+  joints: Map<string, { remaining: number; index: number }>;
   switches: Map<string, string>;
   cars: Set<string>;
   links: Map<string, { a: string; b: string; pos: Vec2 }>;
@@ -52,7 +59,7 @@ export class SoundScene {
     const last = this.previous;
     const prev = last && state.simTimeSec >= last.time ? last : undefined;
     const now: Snapshot = {
-      time: state.simTimeSec, dispatched: state.dispatchedCount, speeds: new Map(),
+      time: state.simTimeSec, dispatched: state.dispatchedCount, speeds: new Map(), engineLoad: new Map(), joints: new Map(),
       switches: new Map(), cars: new Set(), links: new Map(),
     };
     const loop = (id: string, sound: Loop, pos: Vec2, level: number, rate: number) => {
@@ -74,7 +81,11 @@ export class SoundScene {
       const delta = speed - (prev?.speeds.get(train.id) ?? speed);
       const accel = dt > 0 ? delta/dt : 0;
       now.speeds.set(train.id, speed);
-      const load = clamp((train.manualThrottle ?? (accel > 0.05 ? 80 : 0)) / 100);
+      const elapsed = Math.min(0.12, Math.max(0, dt/Math.max(1,state.timeScale)));
+      const throttle = clamp((train.manualThrottle ?? (accel > 0.05 ? 80 : 0)) / 100);
+      const prior = prev?.engineLoad.get(train.id) ?? throttle;
+      const load = throttle + (prior-throttle)*Math.exp(-elapsed/(throttle > prior ? 0.22 : 0.48));
+      now.engineLoad.set(train.id,load);
       let nearest: Vec2 | undefined, closest = Infinity;
       for (let i = 0; i < train.vehicles.length; i++) {
         const v = train.vehicles[i], p = geo.vehiclePoses[i];
@@ -93,19 +104,36 @@ export class SoundScene {
         if (d < closest) { closest = d; nearest = p; }
         const power = engine(v);
         if (power === 'diesel') {
-          const rev = clamp(speed/26 + load*0.6);
-          loop(v.id, power, p, 0.26 + rev*0.46, 0.85 + rev*0.67);
+          const rev = clamp(speed/58 + load*0.82);
+          loop(v.id, power, p, 0.39 - rev*0.14, 0.98 + rev*0.14);
+          if (rev > 0.02) loop(v.id, 'power', p, rev*0.77, 0.89 + rev*0.17);
         } else if (power === 'traction' && speed > 0.1) {
           loop(v.id, power, p, 0.18 + load*0.25, 0.6 + clamp(speed/30)*1.3);
         }
       }
       if (!nearest) continue;
       if (speed > 0.1) {
-        loop(train.id, 'rail', nearest, Math.min(0.84, 0.185*Math.sqrt(speed)), 0.35 + Math.min(1.9, speed/13));
+        loop(train.id, 'rail', nearest, Math.min(0.59, 0.125*Math.sqrt(speed)), 0.76 + clamp(speed/25)*0.46);
+        // Paired axle beats. Advance the cadence in real playback time, even
+        // at 4x simulation speed. Do not pitch-shift the impact with the rumble.
+        const beat = prev?.joints.get(train.id) ?? { remaining:0.6, index:0 };
+        let remaining = beat.remaining - speed*elapsed;
+        let index = beat.index;
+        if (remaining <= 0) {
+          const mix = spatialMix(cam,nearest);
+          const gain = mix.gain * (0.54 + 0.42*clamp(speed/10)) * (index%2 ? 0.83 : 1);
+          if (gain > 0.006) {
+            events.push({ ...mix, gain, sound:clacks[index % clacks.length], channel:'trains',
+              rate:[1, 0.97, 1.025, 1.02, 0.98, 1.04][index] });
+          }
+          remaining = Math.max(0.1, remaining + (index%2 ? 5.6 : 1.85));
+          index = (index + 1) % 6;
+        }
+        now.joints.set(train.id,{ remaining, index });
         if (accel < -0.08 || train.dragWarning) loop(train.id, 'brake', nearest, 0.3, 0.94 + clamp(speed/24)*0.14);
       }
       if (train.charging || train.pendingCut || (train.airUntilSec ?? 0) > now.time) {
-        loop(train.id, 'air', nearest, 0.55, 1);
+        loop(train.id, 'air', nearest, 0.37, 1);
       }
     }
     if (prev) {

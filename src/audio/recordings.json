@@ -1,0 +1,38 @@
+{
+  "diesel": {
+    "start": 0.03,
+    "duration": 8.0
+  },
+  "rail": {
+    "start": 8.06,
+    "duration": 3.0
+  },
+  "jointA": {
+    "start": 11.09,
+    "duration": 0.38
+  },
+  "jointB": {
+    "start": 11.5,
+    "duration": 0.38
+  },
+  "jointC": {
+    "start": 11.91,
+    "duration": 0.38
+  },
+  "couple": {
+    "start": 12.32,
+    "duration": 0.82
+  },
+  "release": {
+    "start": 13.17,
+    "duration": 0.65
+  },
+  "power": {
+    "start": 13.85,
+    "duration": 3.2
+  },
+  "latch": {
+    "start": 17.08,
+    "duration": 0.4
+  }
+}

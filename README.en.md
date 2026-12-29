@@ -32,7 +32,7 @@ Open the address printed by Vite. The included maps work without a map service o
 
 Scroll to zoom. Drag with the middle or right mouse button to pan. **F5** saves and **F8** restores the current map. Use **系统 → 导出** to back up a save before changing browsers, ports or hosts. Yokkaichi's 44-signal layout keeps separate progress from older 51-signal saves.
 
-Click or press a key to enable audio. Open **系统 → 音频设置** for master volume, mute and previews for trains, equipment and dispatch alerts. Web Audio synthesizes the sounds locally. Zoom out to soften yard sounds or pan to follow an engine in stereo. The browser remembers your mix separately from saved games.
+Click or press a key to enable audio. Open **系统 → 音频设置** for master volume, mute and previews for trains, equipment and dispatch alerts. Web Audio mixes [railway recordings and synthesized effects](src/audio/CREDITS.md) locally. Zoom out to soften yard sounds or pan to follow an engine in stereo. The browser remembers your mix separately from saved games.
 
 ## Build and test
 

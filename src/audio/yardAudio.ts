@@ -1,6 +1,6 @@
 import type { SimState } from '../core/types';
 import { SoundScene, type Geometry, type Listener, type Mix, type Voice, type EventSound, type Channel } from './scene';
-import { makeSound } from './sounds';
+import { makeSound, loadRecordings, type SoundBank } from './sounds';
 
 export type AudioSettings = Record<Channel | 'master', number> & { muted: boolean };
 export const defaults: AudioSettings = { master:65, trains:78, equipment:86, alerts:65, muted:false };
@@ -32,7 +32,7 @@ function ramp(param: AudioParam, value: number, time: number, smoothing = 0.035)
 function adjust(node: Playing, mix: Mix, time: number) {
   ramp(node.source.playbackRate, mix.rate, time, 0.09);
   ramp(node.filter.frequency, mix.cutoff, time);
-  ramp(node.pan.pan, mix.pan, time);
+  ramp(node.pan.pan, mix.pan, time, 0.115);
   ramp(node.level.gain, mix.gain, time);
 }
 
@@ -41,14 +41,40 @@ function stop(node: Playing, time: number) {
   node.source.stop(time + 0.075);
 }
 
+// A fourth-order Linkwitz-Riley crossover keeps the low end centred.
+// Only the upper band carries direction. Use the same centre gain as the
+// equal-power panner, so a stationary source sums evenly at the crossover.
+function connectField(ctx: AudioContext, input: GainNode, pan: StereoPannerNode, bus: GainNode) {
+  const parts: AudioNode[] = [];
+  const band = (type: 'lowpass' | 'highpass') => {
+    let tail: AudioNode = input;
+    for (let i=0; i<2; i++) {
+      const filter = ctx.createBiquadFilter();
+      filter.type = type;
+      filter.frequency.value = 155;
+      filter.Q.value = -3.0103;
+      parts.push(filter);
+      tail = tail.connect(filter);
+    }
+    return tail;
+  };
+  const centre = ctx.createGain();
+  centre.gain.value = Math.SQRT1_2;
+  parts.push(centre);
+  band('lowpass').connect(centre).connect(bus);
+  band('highpass').connect(pan).connect(bus);
+  return parts;
+}
+
 class Mixer {
   private readonly master: GainNode;
   private readonly buses: Record<Channel, GainNode>;
   private readonly loops = new Map<string, Playing>();
   private readonly shots = new Set<Playing>();
-  private readonly bank = new Map<Sound['sound'], AudioBuffer>();
+  private bank?: SoundBank;
+  private pendingPreview?: Channel;
 
-  constructor(readonly ctx: AudioContext) {
+  constructor(readonly ctx: AudioContext, report: (message: string) => void) {
     const limiter = ctx.createDynamicsCompressor();
     limiter.threshold.value = -12;
     limiter.knee.value = 9;
@@ -61,6 +87,14 @@ class Mixer {
     this.master.connect(limiter);
     this.buses = { trains:ctx.createGain(), equipment:ctx.createGain(), alerts:ctx.createGain() };
     for (const bus of Object.values(this.buses)) bus.connect(this.master);
+    void loadRecordings(ctx).then(bank => {
+      if (ctx.state === 'closed') return;
+      this.bank = bank;
+      if (this.pendingPreview) this.preview(this.pendingPreview);
+      this.pendingPreview = undefined;
+    }).catch(() => {
+      if (ctx.state !== 'closed') report('铁路音效载入失败，请检查游戏文件并刷新页面');
+    });
   }
 
   configure(s: AudioSettings) {
@@ -69,7 +103,8 @@ class Mixer {
     for (const channel of channels) ramp(this.buses[channel].gain, (s[channel]/100)**1.5, time, 0.015);
   }
 
-  private play(sound: Sound, loop: boolean) {
+  private play(sound: Sound, loop: boolean, delay = 0) {
+    if (!this.bank) throw new Error('音效尚未载入');
     const ctx = this.ctx;
     let buffer = this.bank.get(sound.sound);
     if (!buffer) {
@@ -87,19 +122,23 @@ class Mixer {
     source.playbackRate.value = sound.rate;
     pan.pan.value = sound.pan;
     level.gain.value = loop ? 0 : sound.gain;
-    source.connect(filter).connect(pan).connect(level).connect(this.buses[sound.channel]);
+    const bus = this.buses[sound.channel];
+    source.connect(filter).connect(level);
+    const spatial = connectField(ctx,level,pan,bus);
     source.onended = () => {
       this.shots.delete(node);
       source.disconnect();
       filter.disconnect();
       pan.disconnect();
       level.disconnect();
+      for (const part of spatial) part.disconnect();
     };
-    source.start(0, loop ? Math.random()*buffer.duration : 0);
+    source.start(ctx.currentTime + delay, loop ? Math.random()*buffer.duration : 0);
     return node;
   }
 
   mix(voices: Voice[], events: EventSound[]) {
+    if (!this.bank) return;
     const time = this.ctx.currentTime;
     for (const [key, node] of this.loops) {
       if (voices.some(v => v.key === key)) continue;
@@ -118,14 +157,27 @@ class Mixer {
   }
 
   preview(channel: Channel) {
-    if (this.shots.size >= 8) return;
-    const sound = channel === 'alerts' ? 'notice' : channel === 'equipment' ? 'couple' : 'rail';
-    const node = this.play({ sound, channel, rate:1, gain:0.72, pan:0, cutoff:11500 }, false);
-    this.shots.add(node);
-    if (channel === 'trains') stop(node,this.ctx.currentTime + 1.2);
+    if (!this.bank) {
+      this.pendingPreview = channel;
+      return;
+    }
+    const play = (sound: Sound['sound'], gain: number, delay = 0) => {
+      if (this.shots.size >= 8) return;
+      const node = this.play({ sound, channel, rate:1, gain, pan:0, cutoff:14500 }, false, delay);
+      this.shots.add(node);
+      if (sound === 'diesel' || sound === 'rail') stop(node,this.ctx.currentTime + 1.85);
+    };
+    if (channel === 'trains') {
+      play('diesel',0.45);
+      play('rail',0.29,0.45);
+      play('jointA',0.64,0.78);
+      play('jointB',0.52,1.08);
+    } else if (channel === 'equipment') play('couple',0.84);
+    else play('notice',0.66);
   }
 
   silence() {
+    this.pendingPreview = undefined;
     for (const node of this.loops.values()) stop(node,this.ctx.currentTime);
     for (const node of this.shots) stop(node,this.ctx.currentTime);
     this.loops.clear();
@@ -176,7 +228,7 @@ export class YardAudio {
     if (this.settings.muted || !this.settings.master || document.hidden) return;
     try {
       if (!this.mixer) {
-        this.mixer = new Mixer(new AudioContext());
+        this.mixer = new Mixer(new AudioContext(), message => this.report(message));
         this.mixer.configure(this.settings);
       }
       const ctx = this.mixer.ctx;
