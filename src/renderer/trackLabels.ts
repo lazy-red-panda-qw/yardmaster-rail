@@ -134,7 +134,10 @@ export function placeTrackLabels(ctx: Pen, state: SimState, compiled: Network,
     if (n.kind === 'buffer') { add(p,12,12); continue; }
     add(p,28,28);
     const turn = switches[n.id];
-    if (turn) add(project(turn.bladesStatic.standPos),22,22);
+    if (turn?.bladesStatic.standScale) {
+      const size = Math.max(18, 3.2 * zoom * turn.bladesStatic.standScale);
+      add(project(turn.bladesStatic.standPos),size,size);
+    }
   }
   for (const sig of state.map.signals) {
     const a = computeSignalWorldAnchor(sig,compiled,opt.region ?? state.map.signalSystem);

@@ -2,6 +2,7 @@
 // Built cleanly on top of the 4 composable primitives in turnoutPrimitives.ts.
 // ZERO DOM / Canvas imports so Vitest can verify directly on all map topologies.
 
+import { placePointMachine } from './pointMachine';
 import {
   CompiledEdge,
   MapBounds,
@@ -12,6 +13,7 @@ import {
   TrackNode,
   Vec2,
   YardMapData,
+  getMaxVehicleWidthForMap,
   resolveSignalSide,
   sampleEdge,
 } from '../core';
@@ -130,7 +132,9 @@ function buildSingleStaticTurnout(
   map: YardMapData,
   compiled: Record<string, CompiledEdge>,
   railCutouts: RailCutoutRegistry,
-  sleeperExclusions: SleeperExclusionRegistry
+  sleeperExclusions: SleeperExclusionRegistry,
+  obstacles: Vec2[] = [],
+  halfWidth = getMaxVehicleWidthForMap(map)/2,
 ): StaticTurnoutGeometry | null {
   const cfg = node.switchConfig;
   if (!cfg) return null;
@@ -179,6 +183,7 @@ function buildSingleStaticTurnout(
     divSide,
     frog.frogDistA,
     railCutouts,
+    placePointMachine(strSamples, divSamples, divSide, compiled, halfWidth, halfGauge, obstacles),
     halfGauge,
     frog.throatDistA
   );
@@ -328,6 +333,12 @@ export function getYardTrackStaticCache(
   const sleeperExclusions = new SleeperExclusionRegistry();
   const turnouts: Record<string, StaticTurnoutGeometry> = {};
   const crossings: Record<string, StaticCrossingGeometry> = {};
+  const halfWidth = getMaxVehicleWidthForMap(map)/2;
+  const obstacles: Vec2[] = [];
+  for (const signal of map.signals) {
+    const anchor = computeSignalWorldAnchor(signal, compiled, map.signalSystem);
+    if (anchor) obstacles.push(anchor.mastPos);
+  }
 
   for (const node of map.nodes) {
     if (node.kind === 'switch' && node.switchConfig) {
@@ -336,9 +347,14 @@ export function getYardTrackStaticCache(
         map,
         compiled,
         railCutouts,
-        sleeperExclusions
+        sleeperExclusions,
+        obstacles,
+        halfWidth
       );
-      if (st) turnouts[node.id] = st;
+      if (st) {
+        turnouts[node.id] = st;
+        if (st.bladesStatic.standScale) obstacles.push(st.bladesStatic.standPos);
+      }
     } else if (node.kind === 'crossing' && node.crossingConfig) {
       const cr = buildSingleStaticCrossing(node, compiled);
       if (cr) crossings[node.id] = cr;

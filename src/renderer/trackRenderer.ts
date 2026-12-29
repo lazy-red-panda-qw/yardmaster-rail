@@ -1213,15 +1213,14 @@ function drawTurnoutMechanics(
   electricMachine: boolean,
   zoom: number
 ): void {
-  const { frog, bladesStatic, divSide, toePos } = staticGeo;
-  const { standPos, standAngle } = bladesStatic;
+  const { frog, bladesStatic, toePos } = staticGeo;
+  const { standPos, standAngle, standSide, standScale, standAttachment } = bladesStatic;
 
   // Adapt minimal shim for existing stand/label code below
   const geo = {
     toePos,
     standPos,
     standAngle,
-    divSide,
     throwT,
     frogDistStraight: frog.frogDistA,
     activeGuideLine,
@@ -1304,17 +1303,40 @@ function drawTurnoutMechanics(
     ctx.restore();
   }
 
+  if (!standScale) {
+    // In-bearer drive. Keep the moving slide and indicator between the running rails.
+    ctx.translate(standPos.x, standPos.y);
+    ctx.rotate(standAngle);
+    ctx.fillStyle = '#443e34';
+    ctx.fillRect(-0.21, -0.55, 0.42, 1.1);
+    ctx.fillStyle = '#958d7c';
+    ctx.fillRect(-0.12, -0.5, 0.24, 1);
+    ctx.fillStyle = isLockedRed ? PALETTE.signalRed : accent;
+    ctx.fillRect(-0.15, -0.42 + 0.56 * throwT, 0.3, 0.28);
+    ctx.restore();
+    return;
+  }
+
   if (zoom < 1.35 && !isMoving && !isHovered && !isSelected) {
     ctx.fillStyle = isLockedRed ? PALETTE.signalRed : accent;
-    ctx.fillRect(geo.standPos.x - 1, geo.standPos.y - 1, 2, 2);
+    ctx.beginPath();
+    ctx.arc(standPos.x, standPos.y, standScale * 0.7, 0, 2 * Math.PI);
+    ctx.fill();
     ctx.restore();
     return;
   }
 
   // 7. Ground switch drive: hand-throw weighted lever (default) OR electric point machine (upgraded)
   ctx.save();
-  ctx.translate(geo.standPos.x, geo.standPos.y);
-  ctx.rotate(geo.standAngle);
+  ctx.strokeStyle = '#4B4842';
+  ctx.lineWidth = 0.12;
+  ctx.beginPath();
+  ctx.moveTo(standAttachment.x, standAttachment.y);
+  ctx.lineTo(standPos.x, standPos.y);
+  ctx.stroke();
+  ctx.translate(standPos.x, standPos.y);
+  ctx.rotate(standAngle);
+  ctx.scale(standScale, standScale);
 
   if (electricMachine) {
     // Compact industrial-gray electric switch machine box
@@ -1374,12 +1396,12 @@ function drawTurnoutMechanics(
     ctx.lineWidth = 0.2;
     ctx.beginPath();
     ctx.moveTo(0, 0);
-    ctx.lineTo(0, -geo.divSide * 0.92);
+    ctx.lineTo(0, standSide * 0.92);
     ctx.stroke();
     // Weighted cast ball painted with route tone
     ctx.fillStyle = accent;
     ctx.beginPath();
-    ctx.arc(0, -geo.divSide * 0.98, 0.36, 0, Math.PI * 2);
+    ctx.arc(0, standSide * 0.98, 0.36, 0, Math.PI * 2);
     ctx.fill();
     ctx.strokeStyle = '#2B2722';
     ctx.lineWidth = 0.1;
@@ -1400,7 +1422,7 @@ function drawTurnoutMechanics(
     ctx.arc(
       geo.standPos.x,
       geo.standPos.y,
-      1.75,
+      1.75 * standScale,
       -Math.PI * 0.5,
       -Math.PI * 0.5 + Math.PI * 2 * Math.min(1, moveProgress)
     );

@@ -1,3 +1,5 @@
+import { AudioPanel } from './AudioSettings';
+import type { YardAudio } from '../audio/yardAudio';
 import React, { useRef } from 'react';
 import {
   InterlockingMode,
@@ -13,6 +15,7 @@ export interface BuiltinMapOption {
 }
 
 interface TopBarProps {
+  audio: YardAudio;
   loading: boolean;
   mapId: string;
   mapName: string;
@@ -61,7 +64,7 @@ function formatClock(sec: number): string {
 }
 
 export const TopBar: React.FC<TopBarProps> = ({
-  loading, mapId,
+  loading, mapId, audio,
   mapName,
   builtinMaps,
   onSelectBuiltinMap,
@@ -229,7 +232,7 @@ export const TopBar: React.FC<TopBarProps> = ({
         >
           全红
         </button>
-        <button className="ym-btn ym-btn-sm" disabled={loading} popoverTarget="ym-settings" title="信号制式、地图、存档和开发者调试台">系统 ▾</button>
+        <button className="ym-btn ym-btn-sm" disabled={loading} popoverTarget="ym-settings" title="音频设置、信号制式、地图、存档和开发者调试台">系统 ▾</button>
         <div id="ym-settings" popover="auto" className="ym-settings"
           onClick={(e) => {
             if ((e.target as Element).closest('button')) e.currentTarget.hidePopover();
@@ -247,6 +250,7 @@ export const TopBar: React.FC<TopBarProps> = ({
               ))}
             </select>
           </label>
+          <button className="ym-btn ym-btn-sm" popoverTarget="ym-audio">音频设置</button>
           <button className="ym-btn ym-btn-sm" onClick={onResetYard}>
             {resetLabel}
           </button>
@@ -273,6 +277,8 @@ export const TopBar: React.FC<TopBarProps> = ({
             DEV
           </button>
         </div>
+
+        <AudioPanel audio={audio} />
 
         <input
           ref={mapInputRef}

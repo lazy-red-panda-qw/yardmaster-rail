@@ -249,7 +249,8 @@ export class YardRenderer {
     highlightedTrip?: Trip | null,
     kickOverlay?: KickOverlay | null,
     blockingId?: string,
-    destination?: {id:string; s?:number} | null
+    destination?: {id:string; s?:number} | null,
+    geos = computeAllGeometries(state),
   ): void {
     const ctx = this.ctx;
     const w = this.width;
@@ -257,7 +258,6 @@ export class YardRenderer {
     this.ensureWorldBounds(state.map);
     this.updateResolution();
     const compiled = getCompiledEdges(state.map);
-    const geos = computeAllGeometries(state);
     const station = stationPlan(state.map, compiled);
     const port = portPlan(state.map, compiled);
     const occupiedEdges = getOccupiedEdgeIds(state, geos);
@@ -871,7 +871,7 @@ export class YardRenderer {
 
     // 1. Switches (O(1) lookup from precomputed static turnout cache)
     const staticCache = getYardTrackStaticCache(state.map, compiled);
-    const switchHitRadius = Math.max(3.2, 17 / this.camera.zoom);
+    const switchHitRadius = Math.max(1.45, 17 / this.camera.zoom);
     let bestSwitch: { id: string; d: number } | null = null;
     for (const node of state.map.nodes) {
       if (node.kind !== 'switch') continue;
@@ -886,7 +886,9 @@ export class YardRenderer {
           wp.x - st.frog.theoreticalTip.x,
           wp.y - st.frog.theoreticalTip.y
         );
-        d = Math.min(d, dStand, dFrog * 1.15);
+        d = Math.min(d, dFrog * 1.15);
+        const standRadius = Math.max(1.48 * st.bladesStatic.standScale, 12 / this.camera.zoom);
+        if (dStand <= standRadius) d = Math.min(d, dStand);
       }
       if (d <= switchHitRadius && (!bestSwitch || d < bestSwitch.d)) {
         bestSwitch = { id: node.id, d };

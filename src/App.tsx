@@ -63,6 +63,7 @@ import {
 import { YOKKAICHI_44, YOKKAICHI_51, siteId } from './core/yokkaichi';
 import { startTrial } from './experiments/signals44';
 import { localKey, sessionDatabase, signalTrialBuild, trialCase } from './ui/buildProfile';
+import { YardAudio } from './audio/yardAudio';
 import { ConflictHighlight, YardRenderer } from './renderer/yardRenderer';
 import { HoverState, SelectionState } from './renderer/trackRenderer';
 import { BuiltinMapOption, TopBar } from './ui/TopBar';
@@ -168,6 +169,18 @@ export const App: React.FC = () => {
   });
   const routeOriginRef = useRef<string | null>(null);
   const [history] = useState(() => new RewindHistory());
+  const [audio] = useState(() => new YardAudio(localKey('yardmaster_audio_v1')));
+  useEffect(() => {
+    window.addEventListener('pointerdown', audio.unlock, true);
+    window.addEventListener('keydown', audio.unlock, true);
+    document.addEventListener('visibilitychange', audio.silence);
+    return () => {
+      window.removeEventListener('pointerdown', audio.unlock, true);
+      window.removeEventListener('keydown', audio.unlock, true);
+      document.removeEventListener('visibilitychange', audio.silence);
+      audio.dispose();
+    };
+  }, [audio]);
   const quickSaveRef = useRef<string | null>(null);
 
   const [, setUiTick] = useState(0);
@@ -629,6 +642,7 @@ export const App: React.FC = () => {
       const dt = Math.min(0.08, Math.max(0, (ts - lastTs) / 1000));
       lastTs = ts;
       if (requests.pending) {
+        audio.silence();
         rafId = requestAnimationFrame(frame);
         return;
       }
@@ -637,13 +651,13 @@ export const App: React.FC = () => {
       const renderer = rendererRef.current;
       if (state && renderer) {
         stepSimulation(state, dt);
+        const geos = computeAllGeometries(state);
 
         // Smooth camera follow tracking (auto-releases if consist dispatches)
         const followId = followedConsistIdRef.current;
         if (followId) {
           const target = state.consists.find((c) => c.id === followId && !c.dispatched);
           if (target) {
-            const geos = computeAllGeometries(state);
             const poses = geos[target.id]?.vehiclePoses ?? [];
             const mid = poses[Math.floor(poses.length / 2)];
             if (mid) {
@@ -683,8 +697,10 @@ export const App: React.FC = () => {
           hoveredTrip.current ?? deskTrip.current,
           kickOverlay.current,
           hoveredTrip.current ? undefined : deskBlocker.current,
-          destination.current
+          destination.current,
+          geos
         );
+        audio.update(state, geos, renderer.getCameraSnapshot(), ts);
 
         uiAccum += dt;
         if (uiAccum >= 0.14) {
@@ -734,7 +750,7 @@ export const App: React.FC = () => {
 
     rafId = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(rafId);
-  }, [forceUi, history, persistNow, requests]);
+  }, [audio, forceUi, history, persistNow, requests]);
 
   // Canvas pointer interaction
   const kickPoint = (s: SimState, hit: ReturnType<YardRenderer['hitTest']>): KickPoint | null => {
@@ -1230,6 +1246,7 @@ export const App: React.FC = () => {
     <div className="ym-app" data-dock={layout} data-folded={rightCollapsed} aria-busy={!!pendingId}>
       {state && (
         <TopBar
+          audio={audio}
           loading={!!pendingId}
           mapId={state.map.id}
           mapName={state.map.name}

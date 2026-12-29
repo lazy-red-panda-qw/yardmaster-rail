@@ -3,6 +3,7 @@
 // diamond crossings, and double-slip switches compose multiple frog/blade/timber assemblies
 // through the shared RailCutoutRegistry and SleeperExclusionRegistry.
 
+import type { PointMachine } from './pointMachine';
 import { CompiledEdge, TrackNode, Vec2, YardMapData, sampleEdge } from '../core';
 import {
   DETAIL_RAIL_WIDTH_M,
@@ -748,7 +749,7 @@ export function bladeShape(leaf: BladeLeaf, open: number) {
   return { polygon: outer.concat([...inner].reverse()), center, inner, outer };
 }
 
-export interface StaticBladeAssembly extends BladeWindow {
+export interface StaticBladeAssembly extends BladeWindow, PointMachine {
   straight: BladeLeaf;
   diverging: BladeLeaf;
   divSide: 1 | -1;
@@ -756,9 +757,6 @@ export interface StaticBladeAssembly extends BladeWindow {
   flangeGap: number;
   divSamplesSlice: OutwardSample[];
   strSamplesSlice: OutwardSample[];
-  standPos: Vec2;
-  standAngle: number;
-  standAttachment: Vec2;
   slidePlates: Vec2[][];
 }
 
@@ -783,6 +781,7 @@ export function buildBladeAssemblyStatic(
   divSide: 1 | -1,
   frogDistStraight: number,
   cutouts: RailCutoutRegistry,
+  machine: PointMachine,
   halfGauge = STANDARD_GAUGE_M * 0.5,
   throatDistStraight?: number
 ): StaticBladeAssembly {
@@ -822,10 +821,6 @@ export function buildBladeAssemblyStatic(
     slidePlates.push(makeOrientedRect(rightPlateCenter, sPt.angle, 0.11, 0.20));
   }
 
-  const standSample = sampleAtDist(strSamples, 1.25);
-  const standPos = offsetPoint(standSample, -divSide * 2.25);
-  const standAttachment = offsetPoint(standSample, -divSide * (halfGauge + 0.08));
-
   const sliceRange = (arr: OutwardSample[]) =>
     arr.filter((s) => s.d <= bladeEnd + 1.0);
 
@@ -839,9 +834,7 @@ export function buildBladeAssemblyStatic(
     flangeGap,
     divSamplesSlice: sliceRange(divSamples),
     strSamplesSlice: sliceRange(strSamples),
-    standPos,
-    standAngle: standSample.angle,
-    standAttachment,
+    ...machine,
     slidePlates,
   };
 }
@@ -855,7 +848,7 @@ export function evaluateBladeAssembly(blades: StaticBladeAssembly, throwT: numbe
     divergingBladeCenterline: b.center, straightBladeCenterline: a.center,
     divergingBladeEdge: b.inner, straightBladeEdge: a.inner,
     stretcherBar: { a: b.center[0], b: a.center[0] },
-    throwRod: { a: blades.standPos, b: b.center[0] },
+    throwRod: { a: blades.standPos, b: blades.standSide === blades.divSide ? a.center[0] : b.center[0] },
     heelWidth: DETAIL_RAIL_WIDTH_M,
   };
 }
